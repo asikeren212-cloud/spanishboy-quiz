@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1020">
+<title>English Boost – Prüfungs-Trainer</title>
+<style>
+:root{--bg:#0d1020;--card:#171c34;--card2:#212850;--line:#2f376b;--tx:#f5f7ff;--mut:#a9b1d6;--acc:#8b6cff;--ok:#2ee59d;--bad:#ff5c7a;--warn:#ffd166;--blue:#4cc9ff;--org:#ff9f5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.42}
+body{min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+#top{position:sticky;top:0;z-index:20;background:rgba(13,16,32,.97);border-bottom:1px solid var(--line);padding:6px 10px 6px}
+.r1{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto}
+.ib{width:46px;height:46px;border-radius:14px;border:0;background:var(--card2);font-size:1.4rem;flex:none}
+.lv{flex:1;min-width:0}
+.lv .t{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);font-weight:700}
+.xpbar,.bar{height:10px;background:#0a0d1c;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.xpbar i,.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--blue));width:0;transition:width .35s}
+.cmb{flex:none;min-width:64px;text-align:center;background:var(--card2);border-radius:14px;padding:6px 8px;font-weight:800;font-size:1rem}
+.cmb.hot{background:linear-gradient(135deg,#ff7a45,#ff3d71);animation:pulse .8s infinite}
+.r2{display:flex;align-items:center;gap:8px;max-width:720px;margin:6px auto 0;font-size:.85rem}
+.r2 .ph{color:var(--mut);font-weight:700;flex:none}
+.r2 .tm{font-weight:800;font-variant-numeric:tabular-nums;font-size:1.05rem;flex:none;width:52px}
+.r2 .bar{flex:1;height:8px}
+.r2 .bar i{background:linear-gradient(90deg,#ff7a45,#ffd166)}
+.sm{width:38px;height:34px;border-radius:10px;border:0;background:var(--card2);flex:none}
+#app{max-width:720px;margin:0 auto;padding:12px 12px 90px}
+h1{font-size:1.6rem;margin:6px 0 4px}h2{font-size:1.3rem;margin:8px 0}h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:6px 0}
+.mut{color:var(--mut)}.small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--card2);padding:12px 16px;font-weight:700;text-align:left;margin:8px 0;font-size:1.05rem}
+.btn small{display:block;font-weight:400;color:var(--mut);font-size:.82rem}
+.btn.pri{background:var(--acc);text-align:center;color:#fff}
+.btn.ok{background:#146b4c;text-align:center}
+.btn.ghost{background:transparent;border:2px solid var(--line);text-align:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:active,.opt:active,.mod:active{transform:scale(.98)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.mod{display:block;width:100%;text-align:left;border:0;border-left:8px solid var(--c);background:var(--card);border-radius:18px;padding:14px 14px 12px;margin:10px 0;min-height:76px}
+.mod .nm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem}
+.mod .num{background:var(--c);color:#0d1020;border-radius:99px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.mod .sub{color:var(--mut);font-size:.85rem;margin:2px 0 8px}
+.mod .bar i{background:var(--c)}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;font-weight:700;margin:8px 0}
+.path span{background:var(--card2);padding:5px 10px;border-radius:99px}
+.path span.next{background:var(--warn);color:#0d1020}
+.path span.dn{background:#146b4c}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px;font-size:.85rem;color:var(--mut);font-weight:700}
+.tag{background:var(--card2);padding:4px 10px;border-radius:99px}
+.tag.rt{background:var(--warn);color:#0d1020}
+.q{font-size:1.4rem;font-weight:700;margin:14px 0 14px;line-height:1.35}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--warn);margin:0 4px;text-align:center;color:var(--ok);padding:0 4px}
+.blank.bad{color:var(--bad)}
+.opt{display:block;width:100%;min-height:60px;border:2px solid var(--line);border-radius:16px;background:var(--card);text-align:left;padding:12px 16px;margin:9px 0;font-size:1.12rem;font-weight:600}
+.opt .k{display:inline-block;width:26px;color:var(--mut);font-weight:800}
+.opt.ok{background:#146b4c;border-color:var(--ok)}
+.opt.bad{background:#7a1f35;border-color:var(--bad);animation:shake .35s}
+.opt.dim{opacity:.45}
+.opt.sortA{border-color:#ff5c7a;text-align:center;font-size:1.2rem;min-height:84px}
+.opt.sortB{border-color:#4cc9ff;text-align:center;font-size:1.2rem;min-height:84px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.w{min-height:50px;padding:8px 14px;border:2px solid var(--line);background:var(--card);border-radius:14px;font-size:1.15rem;font-weight:600}
+.w.ok{background:#146b4c;border-color:var(--ok)}.w.bad{background:#7a1f35;border-color:var(--bad)}
+.inp{width:100%;font-size:1.3rem;padding:14px;border-radius:14px;border:2px solid var(--line);background:#0a0d1c;color:var(--tx);margin:8px 0}
+.inp.ok{border-color:var(--ok)}.inp.bad{border-color:var(--bad)}
+.fb{border-radius:18px;padding:14px 16px;margin:12px 0;animation:pop .3s}
+.fb.ok{background:#0f4a37;border:2px solid var(--ok)}
+.fb.bad{background:#4a1626;border:2px solid var(--bad)}
+.fb b{font-size:1.1rem}
+.fb .fix{font-weight:700;margin-top:6px}
+#ddc{touch-action:pan-y;user-select:none;background:var(--card2);border:3px solid var(--line);border-radius:26px;padding:34px 20px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.45rem;font-weight:700;position:relative;transition:transform .25s,border-color .2s}
+#ddc[data-dir="do"]{border-color:var(--ok)}#ddc[data-dir="dont"]{border-color:var(--bad)}
+#ddc.ok{border-color:var(--ok);background:#0f4a37}#ddc.bad{border-color:var(--bad);background:#4a1626}
+.hint{display:flex;justify-content:space-between;color:var(--mut);font-size:.85rem;font-weight:700;margin:6px 4px}
+.confbar{height:14px}
+.boss{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.boss .bar{flex:1;height:16px}.boss .bar i{background:linear-gradient(90deg,#ff3d71,#ff9f5c)}
+.big{font-size:3rem;text-align:center;margin:6px 0}
+.sc{font-size:2.6rem;font-weight:900;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card2);font-size:1.02rem;font-weight:600;text-align:left}
+.chip.used{opacity:.25;pointer-events:none}
+.slot{min-height:90px;border:2px dashed var(--line);border-radius:16px;padding:10px;background:#0a0d1c;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}
+.chip.good{background:#146b4c;border-color:var(--ok)}.chip.badc{background:#7a1f35;border-color:var(--bad)}
+table.info{width:100%;border-collapse:collapse;font-size:.95rem}
+table.info td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.info td:first-child{color:var(--mut);width:34%}
+textarea#wbox,textarea.notes{width:100%;min-height:210px;background:#0a0d1c;color:var(--tx);border:2px solid var(--line);border-radius:16px;padding:14px;font-size:1.05rem;line-height:1.5;font-family:inherit;resize:vertical}
+textarea.notes{min-height:90px}
+.wc{font-weight:800;font-size:1.15rem;margin:8px 0}
+.wc.g{color:var(--ok)}.wc.y{color:var(--warn)}.wc.r{color:var(--bad)}
+.prev{background:#0a0d1c;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:50px;font-size:1rem;white-space:pre-wrap;word-wrap:break-word}
+mark{border-radius:5px;padding:0 3px;color:#0d1020}
+mark.c{background:var(--bad)}mark.q{background:var(--org)}mark.o{background:var(--warn)}mark.p{background:#9aa3d6}
+.src{max-height:300px;overflow:auto;font-size:.98rem;padding-right:6px}
+.src.hide{display:none}
+.chk{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.chk input{width:28px;height:28px;flex:none;accent-color:var(--ok)}
+.seg{display:inline;border:0;background:transparent;font-size:1.08rem;line-height:2.1;padding:5px 3px;border-radius:8px;text-align:left;border-bottom:2px dotted var(--line)}
+.seg.sel{background:var(--warn);color:#0d1020}
+.seg.hit{background:#146b4c}.seg.fa{background:#7a1f35;text-decoration:line-through}.seg.ms{background:#7a4a1f}
+.ehtext{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:90px;border:0;border-radius:24px;background:linear-gradient(135deg,var(--acc),#5a3de0);font-size:1.5rem;font-weight:800;margin:10px 0}
+.seg-btn{display:flex;gap:8px;margin:8px 0}.seg-btn button{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.seg-btn button.on{background:var(--acc);border-color:var(--acc)}
+.rf-word{font-size:2.4rem;font-weight:900;text-align:center;margin:12px 0 2px}
+.rf-ctx{text-align:center;color:var(--mut);font-size:1.05rem;min-height:30px}
+.rf-time{font-size:2rem;font-weight:900;text-align:center}
+.cheat{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.cheat{grid-template-columns:1fr 1fr}}
+.cheat .card{margin:0;padding:12px 14px;font-size:.92rem;line-height:1.38}
+.cheat h3{color:var(--warn)}
+.cheat ul{margin:4px 0;padding-left:18px}.cheat li{margin:2px 0}
+.cheat code,.rule code{background:#0a0d1c;border-radius:6px;padding:1px 6px;color:var(--ok);font-size:.92em}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(8,10,24,.98);display:none;align-items:center;justify-content:center;padding:20px;text-align:center;flex-direction:column}
+#ov.on{display:flex}
+#ov .tmbig{font-size:4.4rem;font-weight:900;font-variant-numeric:tabular-nums}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+#toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:55;background:linear-gradient(135deg,var(--acc),#ff3d71);padding:18px 28px;border-radius:24px;font-size:1.6rem;font-weight:900;opacity:0;pointer-events:none;text-align:center}
+#toast.on{animation:toast 1.8s forwards}
+.xpf{position:fixed;z-index:40;font-weight:900;color:var(--ok);font-size:1.4rem;pointer-events:none;animation:fl 1s forwards;text-shadow:0 2px 6px #000}
+@keyframes fl{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="r1">
+    <button class="ib" data-act="home" aria-label="Zur Startseite">⌂</button>
+    <div class="lv"><div class="t"><span id="lvl">Lv 1</span><span id="xpn">0 XP</span></div><div class="xpbar"><i id="xpfill"></i></div></div>
+    <div class="cmb" id="cmb" title="Richtige Antworten in Folge">🔥 0</div>
+  </div>
+  <div class="r2">
+    <span class="ph" id="pph">🍅 Fokus</span><span class="tm" id="ptime">20:00</span>
+    <div class="bar"><i id="pfill"></i></div>
+    <button class="sm" id="pbtn" data-act="pToggle" aria-label="Timer starten oder pausieren">▶</button>
+    <button class="sm" data-act="pReset" aria-label="Timer zurücksetzen">⟲</button>
+  </div>
+</header>
+<main id="app"><noscript>Bitte JavaScript aktivieren.</noscript></main>
+<div id="ov"></div>
+<div id="toast"></div>
+<canvas id="cf"></canvas>
+
+<script>
+(function(){
+'use strict';
+/* ============ helpers ============ */
+const $=(s,e)=>(e||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app=$('#app');
+
+/* ============ question data ============ */
+const mc=(q,o,a,e,tag)=>({t:'mc',q,o,a,e,tag});
+const fd=(s,x,fix,e,tag)=>({t:'find',w:s.split(' '),x:[].concat(x),fix,e,tag});
+const ty=(q,ans,e,tag)=>({t:'type',q,ans:[].concat(ans),e,tag});
+const dd=(q,a,e)=>({t:'dd',q,a,e});
+
+const MODALS=[
+/* can / could / be able to */
+mc('Yesterday I ___ finish all my homework in one hour.',['can','could','was able to'],2,'Eine einmalige, gelungene Handlung in der Vergangenheit → was able to (nicht „could“).','can'),
+mc('When I was five, I ___ swim.',['can','could','will be able to'],1,'Eine allgemeine Fähigkeit in der Vergangenheit → could.','can'),
+mc('Next year I ___ speak English fluently.',['can','will can','will be able to'],2,'can hat keine Zukunftsform – man benutzt will be able to.','can'),
+mc("I am sorry, I ___ come to your party next Saturday.",['will can',"won't be able to",'am not can'],1,"Zukunft + Verneinung → won't be able to; „will can“ gibt es nicht.",'can'),
+mc('Which sentence is correct?',['He will can help you.','He will be able to help you.','He will could help you.'],1,'Zwei Modalverben nacheinander gehen nicht – nach will steht be able to.','can'),
+mc('The test was very hard, but in the end all students ___ pass it.',['can','could','were able to'],2,'Einmaliger Erfolg in der Vergangenheit → were able to.','can'),
+fd('Next week I will can visit you.',4,'Next week I will be able to visit you.','will can gibt es nicht – das Futur von can ist will be able to.','can'),
+mc("I ___ understand the question, so I did not answer it.",["can't","couldn't","won't be able to"],1,"Vergangenheit + Verneinung → couldn't (can't steht nur in der Gegenwart).",'can'),
+/* must / have to */
+mc('I ___ get up at six every day because school starts early.',['have to','ought','can'],0,'Eine Pflicht von außen (Schulbeginn) → have to.','must'),
+mc('Yesterday we ___ stay at home because of the storm.',['must','had to','have to'],1,'must hat keine Vergangenheit – man benutzt had to.','must'),
+mc('Next week he ___ wear a uniform at his new school.',['must','will must','will have to'],2,'must hat kein Futur – man benutzt will have to.','must'),
+mc('___ you have to wear a uniform at your school?',['Do','Must','Are'],0,'have to wird mit do/does gefragt: Do you have to …?','must'),
+fd('She musts finish the project today.',1,'She must finish the project today.','Modalverben bekommen in der 3. Person Singular kein -s.','must'),
+fd('Does he must wear glasses?',[0,2],'Does he have to wear glasses?','Mit does braucht man have to; must wird ohne do gefragt (Must he …?).','must'),
+mc('Which sentence is correct?',['He has to do his homework.','He has must do his homework.','He musts do his homework.'],0,'have to wird in der 3. Person zu has to.','must'),
+mc('You ___ wear a seat belt. It is the law.',['have to','can','might'],0,'Ein Gesetz ist eine Pflicht von außen → have to (oder must).','must'),
+/* mustn't vs don't have to */
+mc('You ___ run in the school corridor. It is forbidden.',["mustn't","don't have to","needn't"],0,"Verbot → mustn't (du darfst nicht).",'mnt'),
+mc('You ___ wear a uniform. It is your choice.',["mustn't","don't have to","can't"],1,"Keine Pflicht, aber erlaubt → don't have to.",'mnt'),
+mc('Students ___ use their phones during the test. It is against the rules.',["mustn't","don't have to","needn't"],0,"Gegen die Regeln = Verbot → mustn't.",'mnt'),
+mc('You ___ bring any food. We have enough.',["mustn't","don't have to","can't"],1,"Nicht nötig → don't have to.",'mnt'),
+mc('You ___ touch that wire! It is dangerous.',["mustn't","don't have to","needn't to"],0,"Gefahr = Verbot → mustn't.",'mnt'),
+mc('Tomorrow is Sunday, so I ___ get up early.',["mustn't","don't have to","can't"],1,"Am Sonntag ist früh Aufstehen nicht nötig → don't have to.",'mnt'),
+mc('Which sentence means „Du darfst nicht kommen“?',["You mustn't come.","You don't have to come.","You needn't come."],0,"mustn't = Verbot („darfst nicht“), nicht „musst nicht“.",'mnt'),
+mc('Which sentence means „Du musst nicht kommen“?',["You mustn't come.","You don't have to come.","You can't come."],1,"„Musst nicht“ = keine Pflicht → don't have to.",'mnt'),
+fd("You mustn't pay. The museum is free.",1,"You don't have to pay. The museum is free.","Kostenlos = keine Pflicht → don't have to; mustn't wäre ein Verbot.",'mnt'),
+/* should / ought to */
+mc('You look tired. You ___ go to bed earlier.',['should','ought','would to'],0,'Ein Rat → should (ought bräuchte „to“).','sh'),
+mc('You ___ to eat more vegetables.',['ought','should','must'],0,'ought steht immer mit to: ought to eat.','sh'),
+fd('You ought go to the dentist.',[1,2],'You ought to go to the dentist.','ought braucht immer to + Infinitiv.','sh'),
+mc('What ___ I do? I have lost my keys.',['should','ought','must to'],0,'Frage nach einem Rat → What should I do?','sh'),
+mc('Which sentence is correct?',["You shouldn't to smoke.","You shouldn't smoke.","You don't should smoke."],1,'should/shouldn\'t stehen ohne „to“ und ohne do.','sh'),
+mc('You ___ eat so much sugar. It is bad for your teeth.',["shouldn't","ought","don't should"],0,"Verneinter Rat → shouldn't (oder ought not to).",'sh'),
+/* may / might / could */
+mc('Take an umbrella. It ___ rain later.',['might','has to','ought'],0,'Eine mögliche, aber unsichere Sache → might/may/could.','pos'),
+mc('I am not sure where Tom is. He ___ be at the library.',['might','must',"can't"],0,"Unsicher → might; must wäre sicher, can't wäre unmöglich.",'pos'),
+mc('Which sentence means „Es ist möglich, dass sie kommt“?',['She must come.','She might come.','She has to come.'],1,'Möglichkeit → might (must/has to = Pflicht oder Gewissheit).','pos'),
+mc('Be careful! The ice ___ break.',['might','should to','is'],0,'Eine Gefahr, die eintreten kann → might break.','pos'),
+fd('He might to come later.',2,'He might come later.','Nach Modalverben steht der Infinitiv ohne to.','pos'),
+mc('I have not decided yet. I ___ go to the cinema tonight.',['might','must','have to'],0,'Noch nicht entschieden = möglich → might.','pos'),
+mc('The lights are on, so they ___ be at home. (I am sure.)',['must','might','could'],0,'Fast sicher (logische Schlussfolgerung) → must.','pos'),
+/* needn't */
+mc('You ___ come with me. I can do it alone.',["needn't","mustn't",'ought'],0,"Nicht nötig → needn't (= don't have to).",'need'),
+mc('We ___ hurry. The train leaves in an hour.',["needn't","mustn't","can't"],0,"Nicht nötig → needn't hurry.",'need'),
+mc("Which sentence means the same as „You don't have to wait“?",["You needn't wait.","You mustn't wait.","You shouldn't wait."],0,"needn't = don't have to (nicht nötig).",'need'),
+fd("You needn't to bring a pen.",2,"You needn't bring a pen.","needn't steht ohne to + Infinitiv.",'need'),
+mc('He ___ to worry. Everything is fine.',["needn't","doesn't need","mustn't"],1,"Mit „to“ danach braucht man das Vollverb: doesn't need to worry (needn't steht ohne to).",'need'),
+/* modal perfect */
+mc('I failed the test. I ___ studied harder.',['should have','must have',"can't have"],0,'Kritik an der Vergangenheit („hätte sollen“) → should have + 3. Form.','perf'),
+mc('The lights are off, so they ___ gone to bed.',['must have','must',"can't have"],0,'Logische Schlussfolgerung über die Vergangenheit → must have + 3. Form.','perf'),
+mc('Tom is in Spain on holiday. He ___ have seen us at the party yesterday!',["can't",'must',"needn't"],0,"Unmöglich in der Vergangenheit → can't have + 3. Form.",'perf'),
+mc("I cannot find my wallet. I ___ left it on the bus.",['might have','might','may to have'],0,'Mögliche Vermutung über die Vergangenheit → might have + 3. Form.','perf'),
+fd('You should have went to the doctor.',3,'You should have gone to the doctor.','Nach have steht die 3. Form: go – went – gone.','perf'),
+mc('„He should have called.“ means:',['Er hätte anrufen sollen.','Er muss angerufen haben.','Er darf anrufen.'],0,'should have + 3. Form = „hätte … sollen“ (Kritik).','perf'),
+mc('You ___ have told me earlier! Now it is too late.',['should',"can't","needn't to"],0,'Vorwurf wegen Vergangenem → should have + 3. Form.','perf'),
+mc('Which sentence is correct?',['She must have forgot it.','She must have forgotten it.','She must forgotten it.'],1,'Nach have braucht man die 3. Form: forget – forgot – forgotten.','perf'),
+mc('They ___ have won the game, but they lost in the last minute.',['could','must',"can't"],0,'Verpasste Möglichkeit → could have + 3. Form.','perf'),
+fd('He must has missed the bus.',2,'He must have missed the bus.','Nach einem Modalverb steht immer have (nie has).','perf'),
+mc('We had enough food. You ___ have brought more.',["needn't","mustn't","can't"],0,"needn't have + 3. Form = „hätte nicht … müssen“ (es war unnötig).",'perf')
+];
+
+const ADJADV=[
+/* Regel-Check: Nomen → Adjektiv, Verb → Adverb */
+mc('She is a ___ singer.',['beautiful','beautifully'],0,'singer ist ein Nomen → Adjektiv: a beautiful singer.','rule'),
+mc('She sings ___.',['beautiful','beautifully'],1,'sings ist ein Verb → Adverb: sings beautifully.','rule'),
+mc('He drives very ___.',['careful','carefully'],1,'drives ist ein Verb → Adverb: carefully.','rule'),
+mc('He is a very ___ driver.',['careful','carefully'],0,'driver ist ein Nomen → Adjektiv: careful.','rule'),
+mc('The test was ___ easy.',['real','really'],1,'Vor einem Adjektiv steht ein Adverb: really easy (= wirklich leicht).','rule'),
+mc('Please speak ___. I cannot understand you.',['slow','slowly'],1,'speak ist ein Verb → Adverb: slowly.','rule'),
+mc('It was a ___ night.',['quiet','quietly'],0,'night ist ein Nomen → Adjektiv: a quiet night.','rule'),
+mc('The children played ___ in the garden.',['quiet','quietly'],1,'played ist ein Verb → Adverb: quietly.','rule'),
+/* Zustandsverben */
+mc('The soup smells ___.',['good','well'],0,'smells (= riecht) ist ein Zustandsverb → Adjektiv: good.','link'),
+mc('You look ___ today!',['happy','happily'],0,'look (= aussehen, wirken) ist ein Zustandsverb → Adjektiv: happy.','link'),
+mc('That sounds ___!',['interesting','interestingly'],0,'sounds (= klingt) ist ein Zustandsverb → Adjektiv.','link'),
+mc('I feel ___ after the long walk.',['tired','tiredly'],0,'feel (= sich fühlen) → Adjektiv: tired.','link'),
+mc('The cake tastes ___.',['delicious','deliciously'],0,'tastes (= schmeckt) → Adjektiv: delicious.','link'),
+mc('It is getting ___ outside.',['dark','darkly'],0,'get (= werden) → Adjektiv: dark.','link'),
+mc('She became ___ when she heard the news.',['angry','angrily'],0,'become (= werden) → Adjektiv: angry.','link'),
+mc('He seems ___ today.',['nervous','nervously'],0,'seem (= scheinen) → Adjektiv: nervous.','link'),
+mc('The teacher looked ___ at the noisy students.',['angry','angrily'],1,'looked at = aktives Hinschauen (Tätigkeit) → Adverb: angrily.','link'),
+mc('She tasted the soup ___.',['careful','carefully'],1,'tasted = aktiv probieren (Tätigkeit) → Adverb: carefully.','link'),
+fd('The pizza smells deliciously.',3,'The pizza smells delicious.','smells ist ein Zustandsverb → Adjektiv delicious.','link'),
+fd('My sister seems very happily today.',4,'My sister seems very happy today.','seems ist ein Zustandsverb → Adjektiv happy.','link'),
+fd('You sound angrily on the phone.',2,'You sound angry on the phone.','sound ist ein Zustandsverb → Adjektiv angry.','link'),
+/* Rechtschreibung der Adverbien */
+ty('Bilde das Adverb: happy → ___',['happily'],'-y → -ily: happy → happily.','spell'),
+ty('Bilde das Adverb: easy → ___',['easily'],'-y → -ily: easy → easily.','spell'),
+ty('Bilde das Adverb: angry → ___',['angrily'],'-y → -ily: angry → angrily.','spell'),
+ty('Bilde das Adverb: noisy → ___',['noisily'],'-y → -ily: noisy → noisily.','spell'),
+ty('Bilde das Adverb: gentle → ___',['gently'],'-le → -ly: gentle → gently (das -le fällt weg).','spell'),
+ty('Bilde das Adverb: terrible → ___',['terribly'],'-le → -ly: terrible → terribly.','spell'),
+ty('Bilde das Adverb: simple → ___',['simply'],'-le → -ly: simple → simply.','spell'),
+ty('Bilde das Adverb: basic → ___',['basically'],'-ic → -ically: basic → basically.','spell'),
+ty('Bilde das Adverb: dramatic → ___',['dramatically'],'-ic → -ically: dramatic → dramatically.','spell'),
+ty('Bilde das Adverb: full → ___',['fully'],'Endet das Adjektiv auf -ll, kommt nur -y dazu: full → fully.','spell'),
+ty('Bilde das Adverb: public → ___',['publicly'],'Ausnahme: public → publicly (nicht publically).','spell'),
+mc('Which spelling is correct?',['basicly','basically','basicaly'],1,'-ic → -ically: basic → basically.','spell'),
+mc('Which spelling is correct?',['publicly','publically','publicaly'],0,'Ausnahme: public → publicly.','spell'),
+mc('Which spelling is correct?',['simplely','simply','simpley'],1,'-le → -ly: simple → simply.','spell'),
+mc('Which spelling is correct?',['fullly','fuly','fully'],2,'full + y → fully (Endung -lly).','spell'),
+/* Unregelmäßige & Fallen */
+mc('She plays tennis very ___.',['good','well'],1,'Das Adverb zu good ist well: plays well.','irr'),
+mc('He is a ___ player.',['good','well'],0,'player ist ein Nomen → Adjektiv good.','irr'),
+mc('He drove very ___ on the motorway.',['fast','fastly'],0,'fast ist Adjektiv und Adverb – „fastly“ gibt es nicht.','irr'),
+fd('He plays the guitar good.',4,'He plays the guitar well.','plays ist ein Verb → Adverb well, nicht good.','irr'),
+fd('He runs very fastly.',3,'He runs very fast.','fast hat als Adverb dieselbe Form wie das Adjektiv.','irr'),
+mc('Max works ___. He never stops.',['hard','hardly'],0,'hard = hart, fleißig; hardly = kaum.','trap'),
+mc('I ___ know him. We have met only once.',['hard','hardly'],1,'hardly = kaum.','trap'),
+mc('I arrived ___ for the lesson.',['late','lately'],0,'late = spät; lately = in letzter Zeit.','trap'),
+mc('I have not seen him ___.',['late','lately'],1,'lately = in letzter Zeit.','trap'),
+mc('It is a ___ recommended film.',['high','highly'],1,'highly = sehr (highly recommended); high = hoch.','trap'),
+mc('The bird flew ___ above the trees.',['high','highly'],0,'Räumlich „hoch“ → high; highly bedeutet „sehr“.','trap'),
+mc('We ___ missed the bus.',['near','nearly'],1,'nearly = beinahe; near = nahe.','trap'),
+mc('Mia studies ___, so she gets good grades.',['hard','hardly'],0,'hard = fleißig, intensiv; hardly = kaum.','trap'),
+mc('What does „hardly“ mean?',['hart / fleißig','kaum','sehr schwer'],1,'hardly = kaum (I hardly know him).','trap'),
+mc('What does „lately“ mean?',['spät','in letzter Zeit','zuletzt'],1,'lately = in letzter Zeit; „spät“ heißt late.','trap'),
+/* -ly-Adjektive */
+mc('How do you say „Sie lächelte freundlich“?',['She smiled friendly.','She smiled friendlily.','She smiled in a friendly way.'],2,'friendly ist schon ein Adjektiv – man umschreibt: in a friendly way.','lyadj'),
+mc('Which word is an ADJECTIVE?',['lonely','slowly','quickly'],0,'lonely (einsam) endet auf -ly, ist aber ein Adjektiv.','lyadj'),
+fd('He smiled friendly at me.',2,'He smiled at me in a friendly way.','friendly ist ein Adjektiv – als Adverb braucht man in a friendly way.','lyadj'),
+mc('My grandma lives alone. She feels very ___.',['lonely','lonelily'],0,'feels ist ein Zustandsverb → Adjektiv; lonely ist ein Adjektiv auf -ly.','lyadj'),
+mc('Choose the correct sentence.',['The boy acted sillily.','The boy acted in a silly way.','The boy acted sillyly.'],1,'silly ist ein Adjektiv auf -ly → in a silly way.','lyadj')
+];
+
+/* Summary: Do & Don't Karten */
+const DD=[
+dd('Write an umbrella sentence with title, author, text type, date/source and main topic.',true,'Der Einleitungssatz (umbrella sentence) gehört immer an den Anfang.'),
+dd('Write in the present tense.',true,'Eine Summary steht immer im Präsens – auch wenn der Text in der Vergangenheit geschrieben ist.'),
+dd('Use your own words.',true,'Eigene Formulierungen zeigen, dass du den Text verstanden hast.'),
+dd('Use linking words like however, therefore and because.',true,'Satzverbinder machen aus einzelnen Sätzen einen zusammenhängenden Text.'),
+dd('Write 100–150 words.',true,'Die Länge ist vorgegeben: 100–150 Wörter.'),
+dd('Use long forms: do not, it is, cannot.',true,'Kurzformen (don’t, it’s) sind in formalen Texten nicht erlaubt.'),
+dd('Mention only the most important points.',true,'Nur die Hauptpunkte gehören in eine Summary.'),
+dd('Quote sentences from the text.',false,'Zitate sind tabu – formuliere alles in eigenen Worten.'),
+dd('Use direct speech.',false,'Keine wörtliche Rede – berichte stattdessen, was gesagt wird.'),
+dd('Add your personal opinion (I think, I like …).',false,'Eine Summary gibt keine eigene Meinung wieder.'),
+dd('Add small details and examples.',false,'Details und Beispiele kosten Platz und gehören nicht in eine Summary.'),
+dd('Use contractions like don’t or it’s.',false,'Kurzformen sind verboten – schreibe do not und it is.'),
+dd('Write in the past tense because the story happened earlier.',false,'Auch bei Geschichten aus der Vergangenheit schreibst du im Präsens.'),
+dd('Copy sentences from the text and change one word.',false,'Das ist fast ein Zitat – schreibe wirklich in eigenen Worten.'),
+dd('Start with the umbrella sentence before the main points.',true,'Erst der Einleitungssatz, dann die wichtigsten Punkte.'),
+dd('Write 300 words to be safe.',false,'Zu lang ist genauso falsch wie zu kurz: 100–150 Wörter.')
+];
+/* Summary: Quiz */
+const SUMQ=[
+mc('Which umbrella sentence is complete?',['This is a text about school.','The newspaper article “Longer Breaks” by Tom Hill, published in The Guardian on 4 May 2023, is about the idea of longer school breaks.','I read an article about breaks.'],1,'Ein vollständiger Einleitungssatz hat Texttyp, Titel, Autor, Quelle/Datum und Thema.','sum'),
+mc('Which sentence belongs in a summary?',['I think homework is boring.','The writer explains why teenagers need more sleep.','He said, “I am tired.”'],1,'Nur sachliche Aussagen in eigenen Worten – keine Meinung, keine wörtliche Rede.','sum'),
+mc('Which tense do you use in a summary?',['Past tense','Present tense','Future tense'],1,'Eine Summary steht im Präsens.','sum'),
+mc('Which version uses long forms?',["She doesn't know the answer.",'She does not know the answer.','She dont know the answer.'],1,'In der Summary schreibt man die Langform does not.','sum'),
+mc('Which sentence is in the present tense?',['The girl found a phone.','The girl finds a phone.','The girl has found it yesterday.'],1,'finds ist Präsens (found ist Vergangenheit).','sum'),
+mc('Which linking word shows a contrast?',['therefore','however','because'],1,'however = jedoch (Gegensatz); therefore = deshalb; because = weil.','sum'),
+mc('Which linking word shows a result?',['although','therefore','but'],1,'therefore = deshalb (Folge).','sum'),
+fd("In the end, the girl can't find her phone.",5,'In the end, the girl cannot find her phone.',"Kurzformen sind verboten: can't → cannot.",'sum'),
+fd('The girl said that she was scared.',[2,5],'The girl says that she is scared.','Alles im Präsens: said → says, was → is.','sum'),
+mc('How many words should your summary have?',['50–80 words','100–150 words','200–250 words'],1,'Die Vorgabe sind 100–150 Wörter.','sum'),
+mc('Which sentence has NO personal opinion?',['The author thinks that phones are dangerous.','I believe the story is great.','In my opinion, the text is too long.'],0,'Was der Autor meint, darfst du berichten – deine eigene Meinung nicht.','sum')
+];
+/* Listening-Strategie */
+const LSTRAT=[
+mc('What do you do FIRST in a listening task?',['Read the tasks and questions','Wait for the recording','Write your name only'],0,'Zuerst die Aufgaben lesen – so weißt du, worauf du achten musst.','lis'),
+mc('You miss one answer. What should you do?',['Leave it blank','Guess and keep listening','Stop listening'],1,'Nie Lücken lassen: raten ist besser als nichts – und sofort weiterhören.','lis'),
+mc('How do you take notes while listening?',['In full sentences','In keywords only','Not at all'],1,'Nur Stichwörter notieren – ganze Sätze kosten zu viel Zeit.','lis'),
+mc('Before the recording starts you should ...',['predict what you will hear','check your phone','translate every word'],0,'Vorhersagen aktivieren dein Vorwissen und machen das Hören leichter.','lis'),
+mc('Which words in a question are most important?',['Names, numbers and times','Every word','Only the first word'],0,'Schlüsselwörter (Namen, Zahlen, Zeiten) kreist du ein und hörst gezielt danach.','lis')
+];
+/* Sort it */
+const SORT=[
+['Du darfst hier nicht parken.',0],['You ___ pay. Entry is free.',1],['Du musst keine Hausschuhe tragen.',1],['You ___ cheat in a test.',0],
+['Wir müssen keine Masken mehr tragen.',1],['Es ist verboten, hier zu schwimmen.',0],['It is Saturday – I ___ get up early.',1],['Kinder dürfen das Gerät nicht anfassen.',0],
+['You ___ do the dishes. I will do them.',1],['Du musst nicht anrufen, eine SMS reicht.',1],['Cars ___ enter the park.',0],['You ___ be rude to your teacher.',0],
+['Wir brauchen keinen Schirm.',1],['Du darfst nicht mit vollem Mund sprechen.',0]
+].map(([q,k])=>({t:'mc',style:'sort',q,o:["mustn't (verboten)","don't have to (nicht nötig)"],a:k,
+ e:k===0?"Ein Verbot → mustn't: Du darfst es nicht tun.":"Keine Pflicht (aber erlaubt) → don't have to."}));
+
+/* Rapid Fire */
+const RAPID=[
+['beautiful','She wears a beautiful dress.','adj'],['quickly','He runs quickly.','adv'],['friendly','a friendly dog','adj'],['carefully','Open the box carefully.','adv'],
+['happy','You look happy.','adj'],['happily','They play happily.','adv'],['lonely','He feels lonely.','adj'],['easily','She wins easily.','adv'],
+['hard','a hard test','adj'],['hard','He works hard.','adv'],['fast','a fast car','adj'],['fast','She drives fast.','adv'],
+['late','the late train','adj'],['late','He came late.','adv'],['good','a good idea','adj'],['well','She sings well.','adv'],
+['hardly','I hardly know her.','adv'],['lately','I have been tired lately.','adv'],['highly','a highly paid job','adv'],['nearly','We nearly won.','adv'],
+['silly','a silly joke','adj'],['quiet','a quiet room','adj'],['quietly','Speak quietly.','adv'],['terrible','a terrible day','adj'],
+['terribly','I am terribly sorry.','adv'],['public','a public library','adj'],['publicly','He spoke publicly.','adv'],['early','an early bus','adj'],
+['early','We left early.','adv'],['really','It is really good.','adv'],['angry','She is angry.','adj'],['angrily','He shouted angrily.','adv'],
+['basically','It is basically true.','adv'],['gently','Touch it gently.','adv'],['lovely','a lovely smile','adj'],['simply','Simply add water.','adv'],
+['loud','a loud noise','adj'],['loudly','They laughed loudly.','adv'],['easy','an easy question','adj'],['fully','I fully agree.','adv']
+].map(([w,s,a])=>({w,s,a}));
+
+/* ============ Texte (Summary) ============ */
+const TEXTS=[
+{title:'Why Teenagers Need More Sleep',type:'newspaper article',author:'Hannah Cooper',src:'The Daily Echo',date:'12 March 2024',
+paras:[
+'Every morning at half past six, millions of teenagers drag themselves out of bed, and most of them are still tired when the first lesson begins. According to a new study from the University of Leeds, this is not because teenagers are lazy. It is because their bodies work differently.',
+'During puberty, the body clock changes. Teenagers do not feel sleepy until about eleven o’clock at night, and their brains want to sleep until eight or nine in the morning. Doctors say that young people between 14 and 17 need eight to ten hours of sleep, but the study shows that more than half of them get less than seven.',
+'Phones make the problem worse. Many teenagers scroll through videos and messages in bed, and the blue light from the screen tells the brain that it is still daytime. “I know I should put my phone away,” says Jack, 15, “but I always think: just one more video.”',
+'Some schools have decided to act. At Greenfield School in Manchester, lessons began at 8:00 until last year. Now they begin at 9:15. After only six months, the number of students who arrived late fell by 40 per cent, and the average marks in maths went up. Teachers also report that their classes are calmer and that fewer students fall asleep at their desks. “It is like having a different school,” says headteacher Mrs Walker.',
+'Not everyone is happy about the change. Some parents say that later lessons mean later finishing times, which makes it difficult to organise sports clubs and part-time jobs. Others worry that teenagers will simply go to bed even later.',
+'Experts therefore recommend a few simple rules: switch off all screens one hour before bedtime, keep the bedroom dark and cool, and go to bed at the same time every night, even at weekends. The researchers hope that politicians will think about later school start times in the whole country.'],
+model:'The newspaper article “Why Teenagers Need More Sleep” by Hannah Cooper, published in The Daily Echo on 12 March 2024, deals with the sleep problems of young people. According to a new study, teenagers do not get enough sleep because their body clock changes during puberty and because they use their phones late at night. As a result, many of them are tired at school. Some schools therefore start their lessons later, and this leads to better marks and calmer classes. However, some parents criticise the change because it makes after-school activities more difficult. In conclusion, experts advise teenagers to switch off their screens before bed and to go to sleep at the same time every day.'},
+{title:'The Lost Phone',type:'short story',author:'Daniel Brooks',src:'the collection City Tales',date:'2022',
+paras:[
+'On Saturday afternoon, Mia went to the skate park with her best friend Zoe. The sun was shining, and for two hours Mia forgot about everything else. She practised a new trick again and again until she finally managed to land it. “Did you see that?” she shouted. Zoe laughed and filmed the whole thing.',
+'When it was time to go home, Mia put her hand into her jacket pocket and froze. Her phone was gone. She searched her bag, her trousers and the grass around the benches, but there was no phone anywhere. “My whole life is on that phone!” she said, and her voice started to shake. It contained her photos, her messages and the new songs she had downloaded the night before.',
+'Zoe called the number several times, but the phone was switched off. Mia felt sick. She hardly slept that night and kept imagining that a stranger was reading her private messages.',
+'On Sunday morning the doorbell rang. Outside stood an old man with a grey hat and a small dog. “I think this belongs to you,” he said and held out the phone. He explained that he had found it under a bench while he was walking his dog, Charlie. The battery had been empty, so he had charged it overnight. When the phone started ringing early that morning, he had answered, and Zoe had given him Mia’s address.',
+'Mia could not believe it. She wanted to give him some money, but he shook his head. “A smile is enough,” he said. So Mia smiled, thanked him three times and gave Charlie a big hug.',
+'Later she told Zoe the whole story. “I thought all strangers were dangerous,” she said. “Maybe I was wrong.” From that day on, Mia always kept her phone in a zipped pocket, but she also trusted people a little bit more.'],
+model:'The short story “The Lost Phone” by Daniel Brooks, taken from the collection City Tales and published in 2022, is about a girl who loses her phone and gets it back. Mia loses her phone at a skate park and is very worried because it contains all her private data. Her friend Zoe tries to call the number, but the phone is switched off. The next morning, an old man brings the phone back to Mia’s home because he has found it and has charged it. He does not want any money for his help. Mia is very grateful and realises that not all strangers are dangerous. From then on, she takes better care of her phone, but she also trusts other people more.'},
+{title:'My Year Without Social Media',type:'blog post',author:'Chloe Bennett',src:'the blog Teen Voices',date:'5 October 2023',
+paras:[
+'Last year I made a decision that my friends thought was crazy: I deleted all my social media accounts for twelve months. I was spending almost five hours a day on my phone, and I felt that my life was passing me by. So I decided to try an experiment.',
+'The first two weeks were really hard. I picked up my phone every few minutes without even thinking, and I felt left out because everybody was talking about posts that I had not seen. “Did you see Maya’s video?” my friends asked, and I had to say no. A few times I almost installed the apps again.',
+'After about a month, things changed. Suddenly I had hours of free time. I started to play the guitar again, I read six books, and I joined a basketball team at my school. My grades improved, too, especially in English, because I could finally concentrate on my homework. Even more important, I started meeting friends in real life instead of just sending them messages. We cooked pizza, went cycling and watched films together. “You are much more fun now,” my best friend Lara told me.',
+'Of course, there were disadvantages. I sometimes missed important news, for example when a party was planned or when a lesson was cancelled. My friends had to call me or send text messages, and some of them found that annoying.',
+'When the year was over, I did not return to my old habits. I created one new account, but I set a time limit of thirty minutes a day, and I follow only people I really know.',
+'My advice to other teenagers is simple: you do not have to quit forever, but you should try a break. You will be surprised how much time you suddenly have.'],
+model:'The blog post “My Year Without Social Media” by Chloe Bennett, published on the blog Teen Voices on 5 October 2023, is about the author’s experience of living without social media for one year. At first, Chloe finds it hard because she feels left out. After a month, however, she has more free time, starts new hobbies, improves her grades and meets her friends in person. On the other hand, she sometimes misses important information. After the year, she creates only one new account and limits her time online. Finally, she recommends that other teenagers should try a break from social media as well.'}
+];
+const MODEL_PTS=['Der Einleitungssatz nennt Texttyp, Titel, Autor, Quelle/Datum und Thema.','Alles steht im Präsens.','Keine Zitate, keine wörtliche Rede, keine Meinung, keine Beispiele.','Satzverbinder (however, therefore, as a result, finally) halten den Text zusammen.','Nur Langformen: do not, does not, cannot.'];
+
+/* Umbrella Builder */
+const UMB=[
+{info:[['Texttyp','newspaper article'],['Titel','Why Teenagers Need More Sleep'],['Autor','Hannah Cooper'],['Quelle / Datum','The Daily Echo, 12 March 2024'],['Thema','Schlafprobleme von Jugendlichen']],
+ parts:['The newspaper article','“Why Teenagers Need More Sleep”','by Hannah Cooper,','published in The Daily Echo on 12 March 2024,','deals with','the sleep problems of young people.'],dis:['In my opinion,','dealt with']},
+{info:[['Texttyp','short story'],['Titel','The Lost Phone'],['Autor','Daniel Brooks'],['Quelle / Datum','City Tales, 2022'],['Thema','Ein Mädchen verliert ihr Handy und bekommt es zurück']],
+ parts:['The short story','“The Lost Phone”','by Daniel Brooks,','published in the collection City Tales in 2022,','is about','a girl who loses her phone and gets it back.'],dis:['I think','was about']},
+{info:[['Texttyp','blog post'],['Titel','My Year Without Social Media'],['Autor','Chloe Bennett'],['Quelle / Datum','Teen Voices, 5 October 2023'],['Thema','Ein Jahr ohne soziale Medien']],
+ parts:['The blog post','“My Year Without Social Media”','by Chloe Bennett,','published on the blog Teen Voices on 5 October 2023,','is about','a teenager who lives without social media for one year.'],dis:['I like','talked about']},
+{info:[['Texttyp','interview'],['Titel','Life as a Young Champion'],['Autor','Peter Hall'],['Quelle / Datum','Teen Sport Magazine, 20 June 2024'],['Thema','Der Alltag einer jungen Schwimmerin']],
+ parts:['The interview','“Life as a Young Champion”','by Peter Hall,','published in Teen Sport Magazine on 20 June 2024,','deals with','the daily routine of a young swimmer.'],dis:['In my opinion,','was about']}
+];
+
+/* Fehlerjagd */
+const EH=[
+{title:'Fehlerjagd 1 – zu „Why Teenagers Need More Sleep“',segs:[
+['Why Teenagers Need More Sleep is an article.','Der Einleitungssatz ist unvollständig: Autor, Quelle/Datum und Thema fehlen.'],
+['In my opinion, teenagers are really lazy in the morning.','Persönliche Meinung („In my opinion“) – und sie stimmt nicht mit dem Text überein.'],
+['According to the study, the body clock of teenagers changes during puberty.',null],
+['The writer says that phones make the problem worse.',null],
+['Some schools have started later, so students aren’t as tired.','Kurzform „aren’t“ – schreibe „are not“.'],
+['For example, at Greenfield School in Manchester the lessons started at 9:15 and the marks in maths went up.','Ein Beispiel mit vielen Details – gehört nicht in eine Summary (außerdem Vergangenheit).'],
+['One student says, “I always think: just one more video.”','Zitat bzw. wörtliche Rede ist verboten.'],
+['Parents were angry about the later finishing times.','Vergangenheit – die Summary steht im Präsens (are).'],
+['However, some parents criticise the change.',null],
+['Experts recommend that teenagers switch off their screens one hour before bedtime.',null],
+['Finally, I think the article is very interesting and the idea is great.','Persönliche Meinung („I think“) hat in einer Summary nichts zu suchen.']]},
+{title:'Fehlerjagd 2 – zu „The Lost Phone“',segs:[
+['The Lost Phone is a short story by Daniel Brooks from 2022.','Im Einleitungssatz fehlt das Hauptthema (worum geht es?).'],
+['Mia went to the skate park with Zoe and practised a trick.','Vergangenheit – die Summary steht im Präsens (goes, practises) – und das Detail ist unwichtig.'],
+['Mia loses her phone and panics.',null],
+['She says, “My whole life is on that phone!”','Wörtliche Rede / Zitat ist verboten.'],
+['Zoe calls the number, but the phone is switched off.',null],
+['The next morning, an old man with a grey hat and a dog called Charlie brings the phone back.','Unwichtige Details (grauer Hut, Name des Hundes) gehören nicht in eine Summary.'],
+['He doesn’t want any money.','Kurzform „doesn’t“ – schreibe „does not“.'],
+['Mia thanks the man and realises that she should trust people more.',null],
+['I like this story because it has a happy ending.','Persönliche Meinung – verboten.'],
+['As a result, Mia takes better care of her phone.',null]]}
+];
+
+/* Listening */
+const LIS=[
+{kind:'Dialogue',icon:'💬',title:'Weekend plans',lines:[
+['Lena','Hi Tom! Are you free on Saturday?'],['Tom','Hi Lena. I think so. Why?'],
+['Lena','My cousin is visiting, and we want to go to the new climbing hall in the city centre. Do you want to come with us?'],
+['Tom','Sounds great! But I have never climbed before.'],
+['Lena','Do not worry. Beginners get a short lesson at ten o’clock. It costs eight euros, and you can rent shoes for two euros.'],
+['Tom','That is fine. How do we get there?'],
+['Lena','Take bus number fourteen from the station. It leaves at half past nine, so you must be there at twenty-five past.'],
+['Tom','Okay. Should I bring something to eat?'],
+['Lena','Yes, please bring a sandwich. There is a café, but it is very expensive. And bring a towel, too.'],
+['Tom','Perfect. See you on Saturday!']],
+qs:[
+mc('Why does Lena call Tom?',['To invite him to go climbing','To ask for help with homework','To cancel their meeting'],0,'Lena fragt: „Do you want to come with us?“ – zur Kletterhalle.'),
+mc("What time does the beginners' lesson start?",['9:30','10:00','10:30'],1,'Lena sagt „at ten o’clock“; 9:30 ist die Abfahrt des Busses.'),
+mc('Tom has already climbed many times.',['True','False'],1,'Tom sagt: „I have never climbed before.“'),
+ty('Bus number: ___',['14','fourteen'],'Lena sagt: „Take bus number fourteen“.'),
+mc('What time should Tom be at the station?',['9:25','9:30','9:35'],0,'Der Bus fährt um half past nine (9:30), Tom soll um twenty-five past (9:25) da sein.'),
+mc('What should Tom bring?',['A sandwich and a towel','Money for the café','His own climbing shoes'],0,'Lena: „bring a sandwich … and a towel“; Schuhe kann man mieten.')]},
+{kind:'Announcement',icon:'📢',title:'School trip',lines:[
+['','Attention, please. This is an announcement for all students of class 9. Tomorrow’s trip to the Science Museum is still on, but there are some changes. The bus will not leave at eight o’clock as planned, but at a quarter to eight, because of the heavy traffic on the main road. Please meet at Gate 3 and not in front of the main entrance. Every student must bring a packed lunch and a bottle of water. You do not have to bring any money, because the tickets are already paid for. If it rains, we will take umbrellas, but the trip will not be cancelled. Students who are ill should call the school office before seven thirty. The bus returns to school at around four o’clock. Thank you for listening.']],
+qs:[
+mc('Who is the announcement for?',['All students of class 9','All teachers','The parents'],0,'Es heißt: „for all students of class 9“.'),
+ty('New departure time: ___',['7:45','7.45','a quarter to eight','quarter to eight','7:45 am'],'Der Bus fährt um „a quarter to eight“ = 7:45, nicht um acht.'),
+mc('Where do the students meet?',['At Gate 3','At the main entrance','At the bus station'],0,'„Please meet at Gate 3 and not in front of the main entrance.“'),
+mc('Students must bring money for the tickets.',['True','False'],1,'„You do not have to bring any money, because the tickets are already paid for.“'),
+mc('The trip is cancelled if it rains.',['True','False'],1,'„If it rains, we will take umbrellas, but the trip will not be cancelled.“'),
+ty('Ill students must call before: ___',['7:30','7.30','seven thirty','half past seven','7:30 am'],'„call the school office before seven thirty“ = 7:30.')]},
+{kind:'Interview',icon:'🎙️',title:'A young swimming champion',lines:[
+['Interviewer','Today I am talking to Nora, who is only fifteen and already a national swimming champion. Welcome, Nora.'],['Nora','Thank you.'],
+['Interviewer','How often do you train?'],
+['Nora','Six days a week. I get up at half past five and train before school for two hours, and in the evening I swim for another hour and a half.'],
+['Interviewer','That sounds exhausting. When do you do your homework?'],
+['Nora','On the bus and during the lunch break. It is not easy, but my teachers are very helpful.'],
+['Interviewer','What was your biggest success so far?'],
+['Nora','Last July I won the two hundred metres freestyle at the national championships.'],
+['Interviewer','And what are your plans for the future?'],
+['Nora','Next year I would like to take part in the European Youth Games in Rome. After that, who knows?'],
+['Interviewer','Do you have any advice for young people?'],
+['Nora','Yes: believe in yourself and never give up, even if you lose sometimes. And you should always have fun.']],
+qs:[
+mc('How old is Nora?',['14','15','16'],1,'Der Moderator sagt: „only fifteen“.'),
+ty('Nora gets up at: ___',['5:30','5.30','half past five','five thirty','5:30 am'],'„I get up at half past five“ = 5:30.'),
+mc('When does Nora do her homework?',['On the bus and in the lunch break','In the evening','At the weekend'],0,'Nora: „On the bus and during the lunch break.“'),
+mc('Nora won the 100 metres freestyle.',['True','False'],1,'Sie hat die 200 Meter Freistil gewonnen („two hundred metres“).'),
+mc('Where does Nora want to compete next year?',['London','Rome','Paris'],1,'„the European Youth Games in Rome“.'),
+mc('What advice does Nora give?',['Believe in yourself and never give up','Train twice as hard','Win every race'],0,'Nora: „believe in yourself and never give up“.')]},
+{kind:'News',icon:'📰',title:'Evening news',lines:[
+['','Good evening. Here are the main stories. Heavy snow has hit the north of the country today. More than thirty centimetres of snow fell overnight, and about two hundred schools are closed tomorrow. Trains between Leeds and York are cancelled, but buses are running as normal. The weather service says that the snow will stop on Thursday morning, and temperatures will rise to five degrees on Friday. In sports news, the local football team Riverside United won three goals to one against Hillfield last night, thanks to two goals from seventeen-year-old striker Sam Turner. And finally, a good-news story: a group of students from Oakwood School has raised four thousand pounds for a children’s hospital by running a sponsored relay. That is all for now. Good night.']],
+qs:[
+mc('What is the main weather problem?',['Heavy snow','Strong wind','Flooding'],0,'„Heavy snow has hit the north of the country.“'),
+ty('Number of closed schools (about): ___',['200','two hundred','about 200','about two hundred'],'„about two hundred schools are closed tomorrow“.'),
+mc('Buses are cancelled.',['True','False'],1,'Die Züge sind gestrichen („Trains … are cancelled“), die Busse fahren normal.'),
+mc('When will the snow stop?',['Wednesday morning','Thursday morning','Friday morning'],1,'„the snow will stop on Thursday morning“; am Freitag steigt die Temperatur.'),
+mc('Who scored two goals?',['Sam Turner','A player from Hillfield','The goalkeeper'],0,'„two goals from seventeen-year-old striker Sam Turner“.'),
+ty('Money raised by the students (in pounds): ___',['4000','4,000','four thousand','4000 pounds','four thousand pounds'],'„raised four thousand pounds“.')]}
+];
+
+/* ============ registry ============ */
+const MODS={
+ modals:{name:'Modals',icon:'🧩',c:'#8b6cff',pool:MODALS,pre:'mo'},
+ adjadv:{name:'Adjective vs. Adverb',icon:'🔀',c:'#4cc9ff',pool:ADJADV,pre:'ad'},
+ summary:{name:'Summary Trainer',icon:'✍️',c:'#ff9f5c',pool:DD.concat(SUMQ),pre:'su'},
+ listen:{name:'Listening',icon:'🎧',c:'#2ee59d',pool:LSTRAT,pre:'ls'}
+};
+const ALL={};
+Object.keys(MODS).forEach(k=>MODS[k].pool.forEach((q,i)=>{q.id=MODS[k].pre+i;q.m=k;ALL[q.id]=q;}));
+SORT.forEach((q,i)=>{q.id='so'+i;q.m='modals';ALL[q.id]=q;});
+LIS.forEach((L,li)=>L.qs.forEach((q,i)=>{q.id='lq'+li+'_'+i;q.m='listen';q.noMiss=true;q.lis=true;if(q.t==='mc'&&q.o.length===2)q.style='tf';}));
+
+/* ============ state ============ */
+const DEF=()=>({xp:0,best:0,done:{},missed:{},boss:0,rapid:0,sound:true,pomos:0,mix:0,drafts:{},rounds:0});
+let S=DEF();
+try{const r=JSON.parse(localStorage.getItem('eq_boost_v1')||'null');if(r&&typeof r==='object')S=Object.assign(DEF(),r);}catch(e){}
+function save(){try{localStorage.setItem('eq_boost_v1',JSON.stringify(S));}catch(e){}}
+const lvlOf=x=>Math.floor(x/150)+1;
+const LVN=['Rookie','Lerner','Wortprofi','Grammatik-Ninja','Satzbauer','Modal-Meister','Adverb-Ass','Summary-Boss','Exam-Killer','Legende'];
+let combo=0;
+
+function updHeader(){
+  const l=lvlOf(S.xp),inl=S.xp%150;
+  $('#lvl').textContent='Lv '+l+' · '+LVN[Math.min(l-1,LVN.length-1)];
+  $('#xpn').textContent=S.xp+' XP';
+  $('#xpfill').style.width=(inl/150*100)+'%';
+  const c=$('#cmb');c.textContent='🔥 '+combo;c.classList.toggle('hot',combo>=3);
+}
+function addXP(n,anchor){
+  const before=lvlOf(S.xp);S.xp+=n;save();updHeader();
+  if(anchor){const r=anchor.getBoundingClientRect();const f=document.createElement('div');f.className='xpf';f.textContent='+'+n+' XP';f.style.left=Math.max(10,Math.min(innerWidth-90,r.left+r.width/2-30))+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000);}
+  if(lvlOf(S.xp)>before){toast('LEVEL UP!<br>Level '+lvlOf(S.xp)+' 🎉');confetti(120);tone(523,.15,'triangle',.12,0,true);tone(659,.15,'triangle',.12,.15,true);tone(784,.3,'triangle',.12,.3,true);}
+}
+function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');}
+let AC=null;
+function tone(f,d,type,v,when,force){
+  if(!S.sound&&!force)return;
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+(when||0);
+  o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.08,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02);}catch(e){}
+}
+function confetti(n){
+  const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;if(reduced)n=Math.min(n,20);
+  const cols=['#8b6cff','#4cc9ff','#2ee59d','#ffd166','#ff5c7a','#ff9f5c'];
+  const ps=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:6+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});if(++f<120)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+/* ============ Pomodoro ============ */
+const P={phase:'focus',len:1200,left:1200,run:false,end:0};
+const TIPS=['Steh auf und trink ein Glas Wasser 💧','10 Kniebeugen – jetzt! 🏋️','Schau 20 Sekunden aus dem Fenster 🌳','Dehn Nacken und Schultern 🙆','Atme 5× tief ein und aus 🌬️','Kein Handy in der Pause – lass das Gehirn arbeiten 🧠'];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function pStart(){if(!P.run){P.run=true;P.end=Date.now()+P.left*1000;}}
+function pPause(){if(P.run){P.left=Math.max(0,Math.ceil((P.end-Date.now())/1000));P.run=false;}}
+function pRender(){
+  $('#pph').textContent=P.phase==='focus'?'🍅 Fokus':'☕ Pause';
+  $('#ptime').textContent=fmt(P.left);
+  $('#pfill').style.width=((P.len-P.left)/P.len*100)+'%';
+  $('#pbtn').textContent=P.run?'⏸':'▶';
+  const o=$('#ov');if(o.classList.contains('on')&&P.phase==='break'&&$('#brkt'))$('#brkt').textContent=fmt(P.left);
+}
+function pTick(){
+  if(P.run){P.left=Math.max(0,Math.ceil((P.end-Date.now())/1000));if(P.left<=0)pDone();}
+  pRender();
+}
+function chime(){tone(880,.25,'sine',.15,0,true);tone(660,.25,'sine',.15,.3,true);tone(880,.4,'sine',.15,.6,true);try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
+function pDone(){
+  chime();
+  if(P.phase==='focus'){S.pomos++;save();P.phase='break';P.len=300;P.left=300;P.run=true;P.end=Date.now()+300000;showBreak(false);}
+  else{P.phase='focus';P.len=1200;P.left=1200;P.run=false;showBreak(true);}
+}
+function showBreak(over){
+  const o=$('#ov');o.classList.add('on');speechCancel();
+  if(!over)o.innerHTML='<div class="big">☕</div><h1>Pause! Geschafft: 20 Minuten Fokus</h1><div class="tmbig" id="brkt">'+fmt(P.left)+'</div><p class="mut" style="max-width:420px">'+esc(TIPS[Math.floor(Math.random()*TIPS.length)])+'</p><p class="mut small">🍅 Heute fertig: '+S.pomos+'</p><button class="btn ghost" style="max-width:360px" data-act="skipBreak">Pause überspringen</button>';
+  else o.innerHTML='<div class="big">🚀</div><h1>Pause vorbei!</h1><p class="mut">Bereit für die nächsten 20 Minuten?</p><button class="btn pri" style="max-width:360px" data-act="endBreak">Los geht’s</button>';
+}
+function closeBreak(startFocus){$('#ov').classList.remove('on');if(P.phase==='break'){P.phase='focus';P.len=1200;P.left=1200;P.run=false;}if(startFocus)pStart();pRender();}
+setInterval(pTick,250);
+
+/* ============ Speech ============ */
+let voices=[];
+function loadVoices(){try{voices=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang));}catch(e){voices=[];}}
+const hasTTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+if(hasTTS){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}}
+function speechCancel(){try{if(hasTTS)speechSynthesis.cancel();}catch(e){}if(LS)LS.playing=false;}
+function voiceFor(slot){
+  if(!voices.length)return null;
+  const gb=voices.filter(v=>/en[-_]GB/i.test(v.lang)),base=gb.length>1?gb:voices;
+  return base[slot%base.length];
+}
+
+/* ============ navigation ============ */
+let R=null,RF=null,LS=null,WR=null,UB=null,EHS=null;
+function leave(){speechCancel();if(RF&&RF.iv){clearInterval(RF.iv);}RF=null;R=null;LS=null;combo=0;updHeader();window.scrollTo(0,0);}
+function pct(arr){const n=arr.length;return n?Math.round(arr.filter(id=>S.done[id]).length/n*100):0;}
+function modPct(k){
+  const ids=MODS[k].pool.map(q=>q.id);
+  if(k==='summary'){for(let i=0;i<UMB.length;i++)ids.push('ub'+i);for(let i=0;i<TEXTS.length;i++)ids.push('wr'+i);for(let i=0;i<EH.length;i++)ids.push('eh'+i);}
+  if(k==='listen'){for(let i=0;i<LIS.length;i++)ids.push('lt'+i);ids.push('lstrat');}
+  if(k==='adjadv')ids.push('rf');
+  if(k==='modals')ids.push('sortdone');
+  return pct(ids);
+}
+const bar=(p,c)=>'<div class="bar"><i style="width:'+p+'%'+(c?';background:'+c:'')+'"></i></div>';
+
+/* ---------- HOME ---------- */
+function home(){
+  leave();
+  const pm=modPct('modals'),pa=modPct('adjadv'),ps=modPct('summary'),pl=modPct('listen');
+  const steps=[['Modals',pm>=60],['Adjective/Adverb',pa>=60],['Summary',ps>=60],['Mix',S.mix>=2],['Listening',pl>=60],['Boss',S.boss>0]];
+  let nx=steps.findIndex(s=>!s[1]);
+  const path=steps.map((s,i)=>'<span class="'+(s[1]?'dn':i===nx?'next':'')+'">'+(s[1]?'✓ ':'')+(i+1)+'. '+s[0]+'</span>').join('<span style="background:none;padding:0">→</span>');
+  const miss=Object.keys(S.missed).filter(id=>ALL[id]).length;
+  app.innerHTML=
+  '<h1>English Boost 🚀</h1><p class="mut">Kurze Runden, sofortiges Feedback. Falsche Fragen kommen wieder, bis du sie 2× richtig hast. Immer erst antworten, dann lesen!</p>'+
+  '<div class="path">'+path+'</div>'+
+  '<button class="mod" style="--c:#8b6cff" data-act="mod" data-arg="modals"><div class="nm"><span class="num">1</span>🧩 Modals</div><div class="sub">can · must · mustn’t vs. don’t have to · should · might · modal perfect</div>'+bar(pm)+'</button>'+
+  '<button class="mod" style="--c:#4cc9ff" data-act="mod" data-arg="adjadv"><div class="nm"><span class="num">2</span>🔀 Adjective vs. Adverb</div><div class="sub">Regeln · Zustandsverben · Rechtschreibung · hardly &amp; Co. · Rapid Fire</div>'+bar(pa)+'</button>'+
+  '<button class="mod" style="--c:#ff9f5c" data-act="mod" data-arg="summary"><div class="nm"><span class="num">3</span>✍️ Summary Trainer</div><div class="sub">Do’s &amp; Don’ts · Einleitungssatz · Schreibfeld · Fehlerjagd</div>'+bar(ps)+'</button>'+
+  '<button class="mod" style="--c:#ffd166" data-act="mix"><div class="nm"><span class="num">4</span>🎲 Mix-Runde</div><div class="sub">Alles gemischt (Interleaving): Modals + Adj/Adv + Summary · '+S.mix+' Runden gespielt</div></button>'+
+  '<button class="mod" style="--c:#2ee59d" data-act="mod" data-arg="listen"><div class="nm"><span class="num">5</span>🎧 Listening</div><div class="sub">Strategie · Dialog · Ansage · Interview · Nachrichten</div>'+bar(pl)+'</button>'+
+  '<button class="mod" style="--c:#ff5c7a" data-act="bossIntro"><div class="nm"><span class="num">6</span>👹 Boss Fight</div><div class="sub">20 gemischte Fragen · Bestes Ergebnis: '+(S.boss?S.boss+'/20':'–')+'</div></button>'+
+  '<div class="row"><button class="btn" data-act="miss" style="margin-top:12px">📕 Fehlerzettel<small>'+(miss?miss+' Aufgaben zum Üben':'noch leer')+'</small></button>'+
+  '<button class="btn" data-act="cheat" style="margin-top:12px">📄 Spickzettel<small>Alle Regeln, 1 Seite</small></button></div>'+
+  '<div class="card small mut">🍅 Timer: 20 Min Fokus, 5 Min Pause (oben). Er startet automatisch bei der ersten Runde. Fertige Pomodoros: <b>'+S.pomos+'</b> · Beste Serie: <b>'+S.best+'</b> 🔥 · <button class="chip" data-act="snd" style="min-height:36px;padding:2px 10px">'+(S.sound?'🔊 Ton an':'🔇 Ton aus')+'</button></div>';
+}
+
+/* ---------- Modul-Menüs ---------- */
+const B=(act,arg,title,sub,cls)=>'<button class="btn '+(cls||'')+'" data-act="'+act+'" data-arg="'+esc(arg||'')+'">'+title+(sub?'<small>'+sub+'</small>':'')+'</button>';
+function modScreen(m){
+  leave();const M=MODS[m];let h='<h1>'+M.icon+' '+M.name+'</h1>'+bar(modPct(m),M.c)+'<p class="mut small">Fortschritt: '+modPct(m)+' %</p>';
+  if(m==='modals')h+=B('round','modals','🎯 10er-Runde','Lücken · Multiple Choice · Fehlersuche, alles gemischt','pri')+B('round','modals:mnt',"⚠️ Fokus: mustn't vs. don't have to",'Quiz-Runde nur zu diesem Dauerbrenner')+B('sort','',"🗂️ Sort it!",'Mini-Spiel: verboten oder nicht nötig?')+B('cheat','modals','📄 Regeln ansehen','Spickzettel – erst üben, dann nachschauen!');
+  if(m==='adjadv')h+=B('round','adjadv','🎯 10er-Runde','Regel-Check, Zustandsverben, Fallen','pri')+B('rapid','','⏱️ Rapid Fire (60 s)','Adjective oder Adverb? So viele wie möglich!')+B('round','adjadv:spell','✏️ Fokus: Rechtschreibung (-ily, -ly, -ically)','Tippe die Adverbformen selbst')+B('round','adjadv:trap','🪤 Fokus: Fallen (hardly, lately, highly …)','Quiz-Runde')+B('cheat','adjadv','📄 Regeln ansehen','');
+  if(m==='summary')h+=B('round','summary:dd','🃏 Do’s &amp; Don’ts Karten','Wischen oder tippen: Do oder Don’t?','pri')+B('ub','','🧱 Umbrella-Satz bauen','Setze den Einleitungssatz aus Bausteinen zusammen')+B('wr','','📝 Schreibfeld','Echte Summary schreiben, mit Live-Check &amp; Musterlösung')+B('ehMenu','','🔎 Fehlerjagd','Finde die Fehler in einer schlechten Summary')+B('round','summary:q','❓ Quiz-Runde','Einleitungssatz, Zeitform, Kurzformen, Satzverbinder')+B('cheat','summary','📄 Regeln ansehen','');
+  if(m==='listen'){h+=B('strat','','🧭 Strategie (30 Sekunden lesen)','Pflicht vor dem ersten Hörtext','pri');
+    h+=LIS.map((L,i)=>B('lis',String(i),L.icon+' '+L.kind+': '+L.title,(S.done['lt'+i]?'✓ erledigt · ':'')+'Fragen lesen → 2× hören → beantworten')).join('');
+    h+=B('round','listen','🎯 Mini-Quiz: Hör-Strategie','5 Fragen')+(hasTTS?'':'<div class="card" style="border-color:var(--bad)">⚠️ Dein Browser hat keine Sprachausgabe. Du kannst die Texte im Transcript selbst lesen.</div>');}
+  app.innerHTML=h;
+}
+const ACT={};
+
+/* ---------- Runden-Engine ---------- */
+function pick(pool,n,filter){
+  const p=pool.filter(q=>!filter||filter(q));
+  const a=shuffle(p.filter(q=>S.missed[q.id])),b=shuffle(p.filter(q=>!S.missed[q.id]&&!S.done[q.id])),c=shuffle(p.filter(q=>!S.missed[q.id]&&S.done[q.id]));
+  return shuffle(a.concat(b,c).slice(0,n));
+}
+function startRound(cfg){
+  leave();
+  if(!P.run&&P.phase==='focus'&&P.left===P.len)pStart();
+  R={cfg,queue:cfg.items.map(q=>({q,need:1,fails:0})),total:cfg.items.length,cleared:0,first:0,xp:0,wrong:[],cur:null,answered:false,res:null};
+  if(!R.queue.length){app.innerHTML='<div class="card"><h2>Nichts zu üben 🎉</h2><p>Hier ist gerade nichts offen.</p></div>'+B('home','','Zur Startseite');return;}
+  nextQ();
+}
+function nextQ(){
+  if(!R.queue.length)return endRound();
+  R.cur=R.queue[0];R.answered=false;R.dropped=false;
+  const q=R.cur.q;
+  if(q.t==='mc')R.opts=q.style==='sort'||q.style==='tf'?q.o.map((t,i)=>({t,ok:i===q.a})):shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
+  renderQ();
+}
+const LABEL={mc:'Multiple Choice',find:'Finde den Fehler',type:'Tippe die Lösung',dd:'Do or Don’t?'};
+function qLabel(q){if(q.style==='sort')return 'Sort it';if(q.style==='tf')return 'True / False';if(q.t==='mc'&&q.q.indexOf('___')>-1)return 'Lücke füllen';return LABEL[q.t];}
+function qHTML(q){return esc(q.q).replace('___','<span class="blank" id="blank">&nbsp;&nbsp;&nbsp;</span>');}
+function renderQ(){
+  const it=R.cur,q=it.q,cfg=R.cfg;
+  let h='<div class="qtop"><span class="tag">'+esc(cfg.title)+' · '+qLabel(q)+'</span>'+(it.fails?'<span class="tag rt">🔁 Wiederholung</span>':'')+'<span>'+Math.min(R.cleared+1,R.total)+' / '+R.total+'</span></div>'+bar(R.cleared/R.total*100);
+  if(cfg.notesBox)h+='<details class="card" style="padding:8px 14px"><summary>📝 Meine Notizen</summary><p style="white-space:pre-wrap">'+esc(cfg.notesBox)+'</p></details>';
+  if(cfg.boss)h+='<div class="boss"><span style="font-size:1.6rem">👹</span><div class="bar"><i style="width:'+Math.max(0,100-R.first*100/R.total)+'%"></i></div></div>';
+  if(q.t==='mc'){
+    h+='<div class="q">'+qHTML(q)+'</div>';
+    h+=R.opts.map((o,i)=>'<button class="opt'+(q.style==='sort'?(i===0?' sortA':' sortB'):'')+'" data-act="opt" data-arg="'+i+'">'+(q.style==='sort'||q.style==='tf'?'':'<span class="k">'+(i+1)+'</span>')+esc(o.t)+'</button>').join('');
+  }else if(q.t==='find'){
+    h+='<div class="q">Tippe das falsche Wort:</div><div class="words">'+q.w.map((w,i)=>'<button class="w" data-act="fw" data-arg="'+i+'">'+esc(w)+'</button>').join('')+'</div>';
+  }else if(q.t==='type'){
+    h+='<div class="q">'+qHTML(q)+'</div><input class="inp" id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Antwort tippen …"><button class="btn pri" data-act="tcheck">Prüfen</button>';
+  }else if(q.t==='dd'){
+    h+='<div id="ddc" data-dir="">'+esc(q.q)+'</div><div class="hint"><span>← Don’t (wischen)</span><span>Do (wischen) →</span></div><div class="row"><button class="btn" style="background:#7a1f35;text-align:center" data-act="ddA" data-arg="0">❌ Don’t</button><button class="btn" style="background:#146b4c;text-align:center" data-act="ddA" data-arg="1">✅ Do</button></div>';
+  }
+  h+='<div id="fbx"></div>';
+  app.innerHTML=h;
+  if(q.t==='dd')bindSwipe();
+  if(q.t==='type'){const t=$('#tin');t.focus({preventScroll:true});t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!R.answered)ACT.tcheck();});}
+  window.scrollTo(0,0);
+}
+function answerText(q){
+  if(q.t==='mc')return q.o[q.a];if(q.t==='find')return q.fix;if(q.t==='type')return q.ans[0];if(q.t==='dd')return q.a?'Do ✅':'Don’t ❌';
+}
+function reviewLine(q){
+  if(q.t==='mc'&&q.q.indexOf('___')>-1)return q.q.replace('___',q.o[q.a]);
+  if(q.t==='mc')return q.q+' → '+q.o[q.a];
+  if(q.t==='find')return q.w.join(' ')+'  →  '+q.fix;
+  if(q.t==='type')return q.q.replace('___',q.ans[0]);
+  return q.q+' → '+answerText(q);
+}
+function finish(ok,anchor){
+  if(R.answered)return;R.answered=true;
+  const it=R.cur,q=it.q,rep=R.cfg.repeat!==false;
+  R.queue.shift();
+  let msg='',gain=0;
+  if(ok){
+    combo++;if(combo>S.best){S.best=combo;}
+    const mult=Math.min(3,1+0.5*Math.floor(combo/3));
+    gain=Math.round((it.fails?5:10)*mult);R.xp+=gain;
+    if(!it.fails)R.first++;
+    it.need--;
+    if(rep&&it.need>0){const k=3+Math.floor(Math.random()*3);R.queue.splice(Math.min(R.queue.length,k),0,it);msg='Noch 1× richtig – dann sitzt es! Kommt gleich wieder.';}
+    else{R.cleared++;if(!q.noMiss&&!q.style&&q.id){S.done[q.id]=1;}else if(q.style==='sort'){S.done[q.id]=1;}if(S.missed[q.id]&&(R.cfg.mode==='miss'||it.fails))delete S.missed[q.id];}
+    tone(660,.12,'sine',.1);tone(880,.16,'sine',.1,.1);
+    addXP(gain,anchor);
+    if(combo===3||combo===6||combo===10)toast('🔥 Combo ×'+Math.min(3,1+0.5*Math.floor(combo/3)));
+  }else{
+    combo=0;it.fails++;it.need=2;
+    R.wrong.push(q);
+    if(!q.noMiss&&q.id){S.missed[q.id]=(S.missed[q.id]||0)+1;}
+    if(rep){const k=3+Math.floor(Math.random()*3);R.queue.splice(Math.min(R.queue.length,k),0,it);msg='Kommt in ein paar Fragen wieder – dann sitzt es.';}
+    else R.cleared++;
+    tone(220,.25,'sawtooth',.06);
+  }
+  save();updHeader();
+  const m=Math.min(3,1+0.5*Math.floor(combo/3));
+  const fb=document.createElement('div');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML='<b>'+(ok?'✅ Richtig! +'+gain+' XP'+(m>1?' (Combo ×'+m+')':''):'❌ Nicht ganz.')+'</b>'+(ok?'':'<div class="fix">Richtig: '+esc(q.t==='find'?q.fix:answerText(q))+'</div>')+'<p>'+esc(q.e)+'</p>'+(msg?'<p class="small mut">'+esc(msg)+'</p>':'');
+  const nb=document.createElement('button');nb.className='btn pri';nb.id='nxt';nb.textContent=R.queue.length?'Weiter ▶':'Ergebnis ▶';nb.dataset.act='next';
+  fb.appendChild(nb);$('#fbx').appendChild(fb);nb.focus({preventScroll:true});
+  setTimeout(()=>{try{fb.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});}catch(e){}},50);
+  if(R.cfg.boss){const b=$('.boss .bar i');if(b)b.style.width=Math.max(0,100-R.first*100/R.total)+'%';}
+  if(R.cfg.sink)R.cfg.sink(q,ok);
+}
+/* mc */
+ACT.opt=(i,el)=>{
+  if(!R||R.answered)return;const q=R.cur.q,o=R.opts[+i];
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(R.opts[j].ok)b.classList.add('ok');else if(j===+i)b.classList.add('bad');else b.classList.add('dim');});
+  const bl=$('#blank');if(bl){bl.textContent=q.o[q.a];if(!o.ok)bl.classList.add('bad');}
+  finish(o.ok,el);
+};
+ACT.fw=(i,el)=>{
+  if(!R||R.answered)return;const q=R.cur.q,ok=q.x.indexOf(+i)>-1;
+  document.querySelectorAll('.w').forEach((b,j)=>{b.disabled=true;if(q.x.indexOf(j)>-1)b.classList.add('ok');else if(j===+i)b.classList.add('bad');});
+  finish(ok,el);
+};
+ACT.tcheck=(a,el)=>{
+  if(!R||R.answered)return;const q=R.cur.q,t=$('#tin');if(!t.value.trim()){t.focus();return;}
+  const ok=q.ans.map(norm).indexOf(norm(t.value))>-1;t.disabled=true;t.classList.add(ok?'ok':'bad');
+  const bl=$('#blank');if(bl){bl.textContent=q.ans[0];}
+  finish(ok,t);
+};
+ACT.ddA=(v,el)=>{
+  if(!R||R.answered)return;const q=R.cur.q,say=v==='1'||v===true,ok=say===q.a;
+  const c=$('#ddc');c.classList.add(ok?'ok':'bad');c.style.transform='';c.dataset.dir='';
+  document.querySelectorAll('[data-act="ddA"]').forEach(b=>b.disabled=true);
+  finish(ok,el||c);
+};
+function bindSwipe(){
+  const c=$('#ddc');if(!c)return;let sx=0,dx=0,drag=false;
+  c.addEventListener('pointerdown',e=>{if(R.answered)return;drag=true;sx=e.clientX;dx=0;try{c.setPointerCapture(e.pointerId);}catch(x){}c.style.transition='none';});
+  c.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;c.style.transform='translateX('+dx+'px) rotate('+(dx/20)+'deg)';c.dataset.dir=dx>35?'do':dx<-35?'dont':'';});
+  const end=()=>{if(!drag)return;drag=false;c.style.transition='';if(Math.abs(dx)>90)ACT.ddA(dx>0?'1':'0',c);else{c.style.transform='';c.dataset.dir='';}dx=0;};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+}
+ACT.next=()=>{if(R&&R.answered)nextQ();};
+
+function endRound(){
+  S.rounds++;save();
+  if(R.cfg.finish){R.cfg.finish(R);return;}
+  const r=R,cfg=r.cfg,p=Math.round(r.first/r.total*100);
+  if(cfg.counts==='mix')S.mix++;save();
+  if(p>=70){confetti(120);tone(523,.15,'triangle',.12,0,true);tone(784,.3,'triangle',.12,.15,true);}
+  let h='<div class="big">'+(p>=90?'🏆':p>=70?'🎉':p>=40?'💪':'🌱')+'</div><div class="sc">'+r.first+' / '+r.total+'</div><p style="text-align:center" class="mut">beim ersten Versuch richtig · +'+r.xp+' XP</p>'+bar(p);
+  if(r.wrong.length){h+='<div class="card"><h3>Diese Fehler hast du gemacht – jetzt sitzen sie hoffentlich:</h3>'+r.wrong.filter((q,i,a)=>a.indexOf(q)===i).map(q=>'<p><b>'+esc(reviewLine(q))+'</b><br><span class="mut small">'+esc(q.e)+'</span></p>').join('')+'</div><p class="small mut">Sie liegen im 📕 Fehlerzettel, bis du sie dort richtig hast.</p>';}
+  else h+='<div class="card">Alles auf Anhieb richtig! 🔥</div>';
+  h+=B('again','','▶ Nächste Runde','Neue Fragen','pri')+B('back','','Zurück','');
+  if(Object.keys(S.missed).filter(id=>ALL[id]).length)h+=B('miss','','📕 Fehlerzettel üben','');
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+ACT.again=()=>{if(LASTCFG)LASTCFG.again();};
+ACT.back=()=>{if(LASTCFG)LASTCFG.back();else home();};
+let LASTCFG=null;
+function run(cfg){LASTCFG=cfg;startRound(cfg);}
+
+ACT.round=(arg)=>{
+  const [m,f]=arg.split(':');let items,title=MODS[m]?MODS[m].name:'Runde';
+  const again=()=>ACT.round(arg),back=()=>(m==='listen'||m==='modals'||m==='adjadv'||m==='summary')?modScreen(m):home();
+  if(m==='summary'){
+    if(f==='dd'){items=pick(DD,10);title='Do’s & Don’ts';}
+    else{items=pick(SUMQ,10);title='Summary-Quiz';}
+  }else if(f){items=pick(MODS[m].pool,10,q=>q.tag===f);title+=' · Fokus';}
+  else items=pick(MODS[m].pool,10);
+  run({items,title,again,back});
+};
+ACT.sort=()=>run({items:pick(SORT,10),title:'Sort it',again:ACT.sort,back:()=>modScreen('modals'),finish:r=>{S.done.sortdone=1;save();R=r;defaultEnd(r);}});
+function defaultEnd(r){const f=r.cfg.finish;r.cfg.finish=null;endRound();r.cfg.finish=f;}
+ACT.mix=()=>{
+  const items=shuffle([].concat(pick(MODALS,4),pick(ADJADV,3),pick(DD.concat(SUMQ),3)));
+  run({items,title:'Mix',counts:'mix',again:ACT.mix,back:home});
+};
+ACT.miss=()=>{
+  const ids=Object.keys(S.missed).filter(id=>ALL[id]).sort((a,b)=>S.missed[b]-S.missed[a]).slice(0,10);
+  run({items:shuffle(ids.map(id=>ALL[id])),title:'Fehlerzettel',mode:'miss',again:ACT.miss,back:home});
+};
+
+/* ---------- Boss ---------- */
+ACT.bossIntro=()=>{
+  leave();
+  app.innerHTML='<div class="big">👹</div><h1 style="text-align:center">Der Prüfungs-Boss</h1><div class="boss"><span>HP</span><div class="bar"><i style="width:100%"></i></div></div><div class="card"><p>20 gemischte Fragen aus Modals, Adjective/Adverb, Summary und Listening-Strategie.</p><p>Jede richtige Antwort schlägt den Boss. <b>Ab 14 Treffern ist er besiegt.</b> Keine Wiederholung – wie in der echten Prüfung. Danach bekommst du den Fehlerbogen.</p></div>'+B('bossGo','','⚔️ Kampf starten','','pri')+B('home','','Lieber später');
+};
+ACT.bossGo=()=>{
+  const items=shuffle([].concat(pick(MODALS,7),pick(ADJADV,7),pick(DD.concat(SUMQ),4),pick(LSTRAT,2)));
+  run({items,title:'Boss',boss:true,repeat:false,again:ACT.bossGo,back:home,finish:bossEnd});
+};
+function bossEnd(r){
+  const sc=r.first,win=sc>=14;if(sc>S.boss){S.boss=sc;}save();
+  if(win){confetti(220);tone(523,.15,'triangle',.12,0,true);tone(659,.15,'triangle',.12,.15,true);tone(784,.15,'triangle',.12,.3,true);tone(1046,.4,'triangle',.12,.45,true);}
+  const hp=win?0:Math.round(100-sc*100/r.total);
+  let h='<div class="big">'+(win?'🏆':'👹')+'</div><h1 style="text-align:center">'+(win?'Boss besiegt!':'Der Boss lebt noch …')+'</h1><div class="sc">'+sc+' / '+r.total+'</div><div class="boss"><span>HP</span><div class="bar"><i style="width:'+hp+'%"></i></div></div><p style="text-align:center" class="mut">+'+r.xp+' XP · Bester Kampf: '+S.boss+'/20</p>';
+  const wrong=r.wrong;
+  if(wrong.length){h+='<div class="card"><h3>📋 Fehlerbogen ('+wrong.length+')</h3>'+wrong.map(q=>'<p style="border-bottom:1px solid var(--line);padding-bottom:8px"><span class="tag">'+esc(MODS[q.m].name)+'</span><br><b>'+esc(reviewLine(q))+'</b><br><span class="mut small">'+esc(q.e)+'</span></p>').join('')+'</div><p class="small mut">Alle diese Aufgaben sind jetzt im 📕 Fehlerzettel.</p>';}
+  else h+='<div class="card">Fehlerfrei. Mehr geht nicht. 🔥</div>';
+  h+=B('bossGo','','⚔️ Noch ein Kampf','Neue Mischung','pri')+(wrong.length?B('miss','','📕 Fehlerzettel üben',''):'')+B('home','','Start');
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+/* ---------- Rapid Fire ---------- */
+ACT.rapid=()=>{
+  leave();
+  app.innerHTML='<h1>⏱️ Rapid Fire</h1><div class="card"><p>60 Sekunden. Du siehst ein Wort im Satz. <b>Adjective</b> oder <b>Adverb</b>?</p><p class="mut small">Tipp: Wozu gehört das Wort? Nomen → Adjective, Verb/Adjective → Adverb. Bestwert: <b>'+S.rapid+'</b></p></div>'+B('rfGo','','▶ Start','','pri')+B('mod','adjadv','Zurück');
+};
+ACT.rfGo=()=>{
+  if(!P.run&&P.phase==='focus'&&P.left===P.len)pStart();
+  RF={score:0,miss:[],deck:shuffle(RAPID),i:0,end:Date.now()+60000,combo:0,last:''};
+  RF.iv=setInterval(()=>{const l=Math.max(0,Math.ceil((RF.end-Date.now())/1000));const t=$('#rft');if(t)t.textContent=l+' s';if(l<=0)rfEnd();},200);
+  rfShow();
+};
+function rfShow(){
+  const c=RF.deck[RF.i%RF.deck.length];RF.cur=c;
+  const s=esc(c.s).replace(new RegExp('('+c.w+')','i'),'<b style="color:var(--warn)">$1</b>');
+  app.innerHTML='<div class="rf-time" id="rft">'+Math.max(0,Math.ceil((RF.end-Date.now())/1000))+' s</div><div class="qtop"><span>Richtig: '+RF.score+'</span><span>Serie: '+RF.combo+'</span></div><div class="rf-word">'+esc(c.w)+'</div><div class="rf-ctx">„'+s+'“</div><div class="row" style="margin-top:20px"><button class="btn" style="background:#1f3f7a;min-height:100px;text-align:center;font-size:1.3rem" data-act="rfA" data-arg="adj">ADJECTIVE<small>← Taste A</small></button><button class="btn" style="background:#6b2a7a;min-height:100px;text-align:center;font-size:1.3rem" data-act="rfA" data-arg="adv">ADVERB<small>Taste D →</small></button></div><p class="small" style="min-height:44px;color:var(--bad);text-align:center">'+esc(RF.last)+'</p>';
+}
+ACT.rfA=(v)=>{
+  if(!RF)return;const c=RF.cur;
+  if(v===c.a){RF.score++;RF.combo++;RF.last='';tone(700,.08,'sine',.08);}
+  else{RF.combo=0;RF.miss.push(c);RF.last='✗ „'+c.w+'“ in „'+c.s+'“ = '+(c.a==='adj'?'ADJECTIVE':'ADVERB');tone(200,.15,'sawtooth',.05);}
+  RF.i++;rfShow();
+};
+function rfEnd(){
+  if(!RF)return;clearInterval(RF.iv);const f=RF;RF=null;
+  const xp=f.score*3;if(f.score>S.rapid)S.rapid=f.score;S.done.rf=1;combo=0;save();addXP(xp);
+  if(f.score>=15)confetti(120);
+  const uniq=f.miss.filter((m,i,a)=>a.findIndex(x=>x.w===m.w&&x.s===m.s)===i);
+  app.innerHTML='<div class="big">⏱️</div><div class="sc">'+f.score+' richtig</div><p style="text-align:center" class="mut">+'+xp+' XP · Bestwert: '+S.rapid+'</p>'+(uniq.length?'<div class="card"><h3>Das waren Fehler:</h3>'+uniq.map(m=>'<p><b>'+esc(m.s)+'</b> → '+esc(m.w)+' = '+(m.a==='adj'?'Adjective':'Adverb')+'</p>').join('')+'</div>':'<div class="card">Keine Fehler! 🔥</div>')+B('rfGo','','▶ Nochmal','','pri')+B('mod','adjadv','Zurück');
+  window.scrollTo(0,0);
+}
+
+/* ---------- Umbrella Builder ---------- */
+ACT.ub=(arg)=>{
+  leave();
+  let i=arg!==undefined&&arg!==''?+arg:UMB.findIndex((u,k)=>!S.done['ub'+k]);if(i<0)i=Math.floor(Math.random()*UMB.length);
+  const U=UMB[i];UB={i,chips:shuffle(U.parts.concat(U.dis).map((t,k)=>({t,k:U.parts.indexOf(t)}))),sel:[],checked:false};
+  ubRender();
+};
+function ubRender(){
+  const U=UMB[UB.i];
+  const chips=UB.chips.map((c,idx)=>'<button class="chip'+(UB.sel.indexOf(idx)>-1?' used':'')+'" data-act="ubAdd" data-arg="'+idx+'">'+esc(c.t)+'</button>').join('');
+  const sel=UB.sel.map((idx,pos)=>{const c=UB.chips[idx];let cl='chip';if(UB.checked)cl+=c.k===pos?' good':' badc';return '<button class="'+cl+'" data-act="ubDel" data-arg="'+pos+'">'+esc(c.t)+'</button>';}).join('');
+  app.innerHTML='<h1>🧱 Umbrella-Satz bauen</h1><div class="card"><table class="info">'+U.info.map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></div><p class="small mut">Schema: <b>Texttyp + Titel + by Autor + published in Quelle/Datum + Verb + Thema</b>. Zwei Bausteine sind Fallen (Meinung / Vergangenheit)!</p><div class="slot" id="slot">'+(sel||'')+'</div><div class="chips">'+chips+'</div><div id="ubfb"></div><div class="row"><button class="btn ghost" data-act="ubClear" style="text-align:center">Leeren</button><button class="btn pri" data-act="ubCheck">Prüfen</button></div>'+B('mod','summary','Zurück');
+}
+ACT.ubAdd=i=>{if(!UB||UB.checked)return;UB.sel.push(+i);ubRender();};
+ACT.ubDel=p=>{if(!UB||UB.checked)return;UB.sel.splice(+p,1);ubRender();};
+ACT.ubClear=()=>{if(!UB)return;UB.sel=[];UB.checked=false;ubRender();};
+ACT.ubCheck=()=>{
+  if(!UB)return;const U=UMB[UB.i];
+  const ok=UB.sel.length===U.parts.length&&UB.sel.every((idx,pos)=>UB.chips[idx].k===pos);
+  UB.checked=true;ubRender();
+  const sentence=U.parts.join(' ');
+  const fb=$('#ubfb');
+  if(ok){combo++;if(combo>S.best)S.best=combo;if(!S.done['ub'+UB.i]){S.done['ub'+UB.i]=1;addXP(25,$('#slot'));}else addXP(10,$('#slot'));save();confetti(60);tone(660,.12,'sine',.1,0,false);tone(880,.2,'sine',.1,.12,false);
+    fb.innerHTML='<div class="fb ok"><b>✅ Perfekt!</b><p>'+esc(sentence)+'</p></div><button class="btn pri" data-act="ub" data-arg="'+((UB.i+1)%UMB.length)+'">Nächster Satz ▶</button>';}
+  else{combo=0;updHeader();fb.innerHTML='<div class="fb bad"><b>❌ Noch nicht.</b><p>Grün = richtige Stelle, rot = falsch. Beachte: <i>Texttyp → Titel → Autor → Quelle/Datum → is about/deals with → Thema</i>. Meinung und Vergangenheit sind verboten.</p></div><button class="btn" data-act="ubClear">Nochmal versuchen</button>';}
+};
+
+/* ---------- Schreibfeld ---------- */
+const CONTR_MAP={"can't":'cannot',"won't":'will not',"don't":'do not',"doesn't":'does not',"didn't":'did not',"isn't":'is not',"aren't":'are not',"wasn't":'was not',"weren't":'were not',"haven't":'have not',"hasn't":'has not',"hadn't":'had not',"couldn't":'could not',"wouldn't":'would not',"shouldn't":'should not',"mustn't":'must not',"needn't":'need not',"i'm":'I am',"i've":'I have',"i'll":'I will',"i'd":'I would',"it's":'it is',"he's":'he is',"she's":'she is',"that's":'that is',"there's":'there is',"here's":'here is',"what's":'what is',"let's":'let us',"you're":'you are',"we're":'we are',"they're":'they are',"you've":'you have',"we've":'we have',"they've":'they have',"you'll":'you will',"we'll":'we will',"they'll":'they will'};
+const CRE=/(“[^”]*”|"[^"]*"|[“”"])|(\b[A-Za-z]+['’](?:t|s|re|ve|ll|d|m)\b)|(\b(?:I think|I believe|I feel|in my opinion|I like|I love|I hate|I agree|I find)\b)/gi;
+function analyse(text){
+  const fe=text.search(/[.!?](\s|$)/);const first=fe<0?text.length:fe+1;
+  let html='',last=0,m;const contr=[],quotes=[],ops=[],poss=[];CRE.lastIndex=0;
+  while((m=CRE.exec(text))){
+    html+=esc(text.slice(last,m.index));last=m.index+m[0].length;
+    if(m[1]){if(m.index<first){html+=esc(m[0]);}else{quotes.push(m[0]);html+='<mark class="q">'+esc(m[0])+'</mark>';}}
+    else if(m[2]){const low=m[2].toLowerCase().replace('’',"'");
+      const strict=/n't$/.test(low)||/'(re|ve|ll|d|m)$/.test(low)||CONTR_MAP[low];
+      if(strict){contr.push(m[2]);html+='<mark class="c">'+esc(m[2])+'</mark>';}
+      else if(/'s$/.test(low)){poss.push(m[2]);html+='<mark class="p">'+esc(m[2])+'</mark>';}
+      else html+=esc(m[2]);}
+    else{ops.push(m[3]);html+='<mark class="o">'+esc(m[3])+'</mark>';}
+  }
+  html+=esc(text.slice(last));
+  const words=text.trim()?text.trim().split(/\s+/).length:0;
+  return {html,contr,quotes,ops,poss,words,first:text.slice(0,first)};
+}
+const CK=[['umb','Einleitungssatz mit Titel, Autor, Texttyp, Datum/Quelle und Thema'],['pres','Alles im Präsens'],['own','Eigene Worte – keine Zitate, keine wörtliche Rede'],['op','Keine persönliche Meinung'],['det','Keine Details und Beispiele'],['link','Satzverbinder benutzt (however, therefore, because …)'],['len','100–150 Wörter'],['long','Nur Langformen (do not, it is, cannot)']];
+ACT.wr=()=>{
+  leave();
+  app.innerHTML='<h1>📝 Schreibfeld</h1><p class="mut">Wähle einen Text (~300 Wörter). Lies ihn, schreibe deine Summary (100–150 Wörter) und prüfe sie mit der Checkliste.</p>'+TEXTS.map((T,i)=>B('wrOpen',String(i),(S.done['wr'+i]?'✓ ':'')+'“'+esc(T.title)+'”',esc(T.type)+' by '+esc(T.author)+(S.drafts[i]?' · Entwurf gespeichert':''))).join('')+B('mod','summary','Zurück');
+};
+ACT.wrOpen=(i)=>{
+  leave();i=+i;const T=TEXTS[i];WR={i,sub:false};
+  if(!P.run&&P.phase==='focus'&&P.left===P.len)pStart();
+  app.innerHTML='<h2>“'+esc(T.title)+'”</h2><p class="small mut">'+esc(T.type)+' · '+esc(T.author)+' · '+esc(T.src)+' · '+esc(T.date)+'</p>'+
+  '<button class="btn ghost" data-act="togSrc" style="min-height:48px">📖 Text ein-/ausblenden</button><div class="card src" id="src">'+T.paras.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
+  '<textarea id="wbox" placeholder="Deine Summary hier schreiben …" spellcheck="false"></textarea><div class="wc" id="wc"></div><div class="small mut">Live-Check (rot = Kurzform, orange = Zitat/wörtliche Rede, gelb = Meinung, grau = prüfen: ’s = is oder Besitz?). Der Titel in Anführungszeichen im ersten Satz ist erlaubt.</div><div class="prev" id="prev"></div><div id="issues"></div>'+
+  '<div class="card"><h3>✅ Checkliste vor dem Abgeben</h3>'+CK.map(c=>'<label class="chk"><input type="checkbox" data-ck="'+c[0]+'"><span>'+esc(c[1])+'</span></label>').join('')+'</div>'+
+  '<button class="btn pri" id="subBtn" data-act="wrSubmit" disabled>Abgeben &amp; Musterlösung ansehen</button><div id="wres"></div>'+B('wr','','Andere Texte');
+  const tb=$('#wbox');tb.value=S.drafts[i]||'';tb.addEventListener('input',wrUpd);
+  document.querySelectorAll('[data-ck]').forEach(c=>c.addEventListener('change',()=>{$('#subBtn').disabled=!Array.from(document.querySelectorAll('[data-ck]')).every(x=>x.checked);}));
+  wrUpd();
+};
+ACT.togSrc=()=>{$('#src').classList.toggle('hide');};
+function wrUpd(){
+  const t=$('#wbox').value,a=analyse(t);S.drafts[WR.i]=t;save();
+  const w=a.words,wc=$('#wc');wc.className='wc '+(w>=100&&w<=150?'g':w>150?'r':'y');
+  wc.textContent=w+' Wörter'+(w===0?'':w<100?' – noch '+(100-w)+' bis 100':w>150?' – '+(w-150)+' zu viele':' ✓ im Zielbereich');
+  $('#prev').innerHTML=a.html||'<span class="mut">Hier erscheint dein Text mit markierten Fehlern …</span>';
+  let is='';
+  if(a.contr.length)is+='<p style="color:var(--bad)">⚠️ Kurzformen: '+a.contr.map(c=>esc(c)+' → <b>'+esc(CONTR_MAP[c.toLowerCase().replace('’',"'")]||c.replace(/n['’]t$/i,' not'))+'</b>').join(', ')+'</p>';
+  if(a.quotes.length)is+='<p style="color:var(--org)">⚠️ Anführungszeichen (Zitat / wörtliche Rede?) – formuliere um.</p>';
+  if(a.ops.length)is+='<p style="color:var(--warn)">⚠️ Meinung: '+a.ops.map(esc).join(', ')+'</p>';
+  $('#issues').innerHTML=is;
+}
+ACT.wrSubmit=()=>{
+  const T=TEXTS[WR.i],t=$('#wbox').value,a=analyse(t);
+  const fe=/\b(19|20)\d\d\b/.test(a.first)&&/\bby\b/i.test(a.first);
+  const res=[
+   ['Wortzahl 100–150',a.words>=100&&a.words<=150,a.words+' Wörter'],
+   ['Keine Kurzformen',a.contr.length===0,a.contr.length?a.contr.join(', '):''],
+   ['Keine Zitate / wörtliche Rede',a.quotes.length===0,a.quotes.length?a.quotes.length+'× Anführungszeichen':''],
+   ['Keine Meinung',a.ops.length===0,a.ops.join(', ')],
+   ['Einleitungssatz mit „by“ und Jahr',fe,fe?'':'Prüfe: Autor (by …) und Datum fehlen?']
+  ];
+  const good=res.filter(r=>r[1]).length,ticked={};document.querySelectorAll('[data-ck]').forEach(c=>ticked[c.dataset.ck]=c.checked);
+  const warn=[];
+  if(ticked.len&&!res[0][1])warn.push('Du hast „100–150 Wörter“ angehakt, aber du hast '+a.words+'.');
+  if(ticked.long&&!res[1][1])warn.push('Du hast „Langformen“ angehakt, aber ich finde Kurzformen.');
+  if(ticked.own&&!res[2][1])warn.push('Du hast „keine Zitate“ angehakt, aber ich sehe Anführungszeichen.');
+  if(ticked.op&&!res[3][1])warn.push('Du hast „keine Meinung“ angehakt, aber ich finde Meinungs-Wörter.');
+  if(ticked.umb&&!res[4][1])warn.push('Dein erster Satz scheint Autor oder Datum nicht zu enthalten.');
+  const mw=T.model.split(/\s+/).length;
+  const first=!S.done['wr'+WR.i];S.done['wr'+WR.i]=1;save();
+  addXP((first?40:15)+(good===5?20:0),$('#subBtn'));if(good===5)confetti(120);
+  $('#wres').innerHTML='<div class="card"><h3>🔍 Auto-Check ('+good+'/5)</h3>'+res.map(r=>'<p>'+(r[1]?'✅':'❌')+' '+r[0]+(r[2]?' <span class="mut small">('+esc(r[2])+')</span>':'')+'</p>').join('')+(warn.length?'<p style="color:var(--warn)">'+warn.map(esc).join('<br>')+'</p>':'')+'<p class="small mut">Prüfe selbst: Präsens? Eigene Worte? Satzverbinder? Keine Beispiele? – das kann ich nicht automatisch sehen.</p></div>'+
+   '<div class="card"><h3>⭐ Musterlösung ('+mw+' Wörter)</h3><p>'+esc(T.model)+'</p><h3 style="margin-top:12px">Warum ist das gut?</h3><ul>'+MODEL_PTS.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
+  $('#subBtn').disabled=true;try{$('#wres').scrollIntoView({behavior:'smooth'});}catch(e){}
+};
+
+/* ---------- Fehlerjagd ---------- */
+ACT.ehMenu=()=>{leave();app.innerHTML='<h1>🔎 Fehlerjagd</h1><p class="mut">Tippe alle Textteile an, die in einer Summary NICHT stehen dürfen. Dann prüfen.</p>'+EH.map((e,i)=>B('ehOpen',String(i),(S.done['eh'+i]?'✓ ':'')+esc(e.title),'')).join('')+B('mod','summary','Zurück');};
+ACT.ehOpen=(i)=>{
+  leave();i=+i;const E=EH[i];EHS={i,sel:{},chk:false};
+  app.innerHTML='<h2>'+esc(E.title)+'</h2><p class="small mut">Tippe die fehlerhaften Teile an. Es gibt '+E.segs.filter(s=>s[1]).length+' Fehler.</p><div class="ehtext" id="eht">'+E.segs.map((s,k)=>'<button class="seg" data-act="ehTap" data-arg="'+k+'">'+esc(s[0])+'</button> ').join('')+'</div><div id="ehres"></div><button class="btn pri" data-act="ehCheck" id="ehb">Prüfen</button>'+B('ehMenu','','Zurück');
+};
+ACT.ehTap=(k,el)=>{if(!EHS||EHS.chk)return;EHS.sel[k]=!EHS.sel[k];el.classList.toggle('sel',EHS.sel[k]);};
+ACT.ehCheck=()=>{
+  if(!EHS||EHS.chk)return;EHS.chk=true;const E=EH[EHS.i];let hit=0,fa=0,ms=0;const lines=[];
+  document.querySelectorAll('.seg').forEach((b,k)=>{const err=E.segs[k][1],s=!!EHS.sel[k];b.classList.remove('sel');
+    if(err&&s){hit++;b.classList.add('hit');}else if(!err&&s){fa++;b.classList.add('fa');}else if(err&&!s){ms++;b.classList.add('ms');}
+    if(err)lines.push('<p>'+(s?'✅':'🟧')+' <b>'+esc(E.segs[k][0])+'</b><br><span class="mut small">'+esc(err)+'</span></p>');
+    if(!err&&s)lines.push('<p>❌ <b>'+esc(E.segs[k][0])+'</b><br><span class="mut small">Dieser Teil ist in Ordnung.</span></p>');});
+  const tot=hit+ms,xp=hit*10-fa*3;
+  if(hit>=tot-1&&fa<=1&&!S.done['eh'+EHS.i]){S.done['eh'+EHS.i]=1;save();}
+  addXP(Math.max(5,xp),$('#ehb'));if(ms===0&&fa===0)confetti(100);
+  $('#ehres').innerHTML='<div class="card"><h3>'+hit+' von '+tot+' Fehlern gefunden'+(fa?' · '+fa+' Fehlalarm(e)':'')+'</h3>'+lines.join('')+'<p class="small mut">Grün = gefunden · Orange = übersehen · Rot durchgestrichen = Fehlalarm</p></div>';
+  $('#ehb').disabled=true;try{$('#ehres').scrollIntoView({behavior:'smooth'});}catch(e){}
+};
+
+/* ---------- Listening ---------- */
+ACT.strat=()=>{
+  leave();S.done.lstrat=1;save();
+  app.innerHTML='<h1>🧭 Hör-Strategie</h1><div class="card"><p><b>1. Aufgaben zuerst lesen</b> – bevor die Aufnahme startet.</p><p><b>2. Vorhersagen (predict)</b> – was könnte kommen? Wer spricht? Worum geht es?</p><p><b>3. Schlüsselwörter einkreisen</b> – Namen, Zahlen, Zeiten, Orte.</p><p><b>4. Nur Stichwörter notieren</b> – keine ganzen Sätze.</p><p><b>5. Nie Lücken lassen</b> – lieber raten als leer lassen.</p></div><div class="card"><p>🎧 1. Hören: Überblick. 2. Hören: Details prüfen.</p><p>⚠️ Achtung bei Korrekturen: „not at eight, but at a quarter to eight“ – die <b>letzte</b> Angabe zählt!</p></div>'+B('mod','listen','Verstanden – los!','','pri');
+};
+ACT.lis=(i)=>{
+  leave();i=+i;const L=LIS[i];
+  LS={i,plays:0,speed:1,playing:false,notes:'',phase:'pre'};
+  app.innerHTML='<div class="qtop"><span class="tag">'+L.icon+' '+esc(L.kind)+'</span><span>Schritt 1 von 3</span></div><h2>Erst die Fragen lesen!</h2><p class="mut small">Kreise im Kopf Schlüsselwörter ein (Namen, Zahlen, Zeiten) und überlege, was du hören wirst.</p><div class="card">'+L.qs.map((q,k)=>'<p><b>'+(k+1)+'.</b> '+esc(q.q.replace('___','…'))+(q.t==='mc'&&!q.style?'<br><span class="mut small">'+q.o.map(esc).join(' · ')+'</span>':'')+(q.t==='type'?'<br><span class="mut small">(kurze Notiz)</span>':'')+'</p>').join('')+'</div><input class="inp" id="pred" placeholder="Meine Vermutung: worum geht es? (1 Stichwort)" style="font-size:1rem">'+B('lisPlay','','🎧 Weiter zum Hören','Du hörst den Text 2×','pri')+B('mod','listen','Zurück');
+};
+ACT.lisPlay=()=>{
+  LS.phase='play';lisRenderPlay();
+};
+function lisRenderPlay(){
+  const L=LIS[LS.i];
+  const lock=LS.plays>=2;
+  app.innerHTML='<div class="qtop"><span class="tag">'+L.icon+' '+esc(L.kind)+'</span><span>Schritt 2 von 3</span></div><h2>Zuhören</h2><div class="seg-btn"><button class="'+(LS.speed===.8?'on':'')+'" data-act="spd" data-arg="0.8">🐢 0,8×</button><button class="'+(LS.speed===1?'on':'')+'" data-act="spd" data-arg="1">🎯 1×</button></div>'+
+  '<button class="play" id="playb" data-act="lisSpeak" '+(lock?'disabled style="opacity:.4"':'')+'>'+(LS.playing?'⏹ Stopp':(LS.plays===0?'▶ Abspielen (1. Mal)':LS.plays===1?'▶ Nochmal (2. Mal)':'Beide Durchgänge gehört'))+'</button><p class="mut small" id="pstat" style="text-align:center">Durchgang '+Math.min(LS.plays+(LS.playing?1:0),2)+' von 2'+(hasTTS&&!voices.length?' · Keine englische Stimme gefunden – nutze das Transcript':'')+'</p>'+
+  '<textarea class="notes" id="notes" placeholder="Notizen – nur Stichwörter! (Zahlen, Namen, Zeiten)"></textarea>'+
+  '<button class="btn '+(LS.plays>=2?'pri':'')+'" data-act="lisQ">'+(LS.plays>=2?'✅ Zu den Fragen':'Zu den Fragen (empfohlen: erst 2× hören)')+'</button>'+(hasTTS?'':'<div class="card" style="border-color:var(--bad)">⚠️ Keine Sprachausgabe verfügbar. <button class="chip" data-act="lisTr">Transcript lesen</button></div>')+B('mod','listen','Abbrechen');
+  $('#notes').value=LS.notes;$('#notes').addEventListener('input',e=>{LS.notes=e.target.value;});
+}
+ACT.spd=v=>{LS.speed=+v;document.querySelectorAll('.seg-btn button').forEach(b=>b.classList.toggle('on',+b.dataset.arg===LS.speed));};
+ACT.lisSpeak=()=>{
+  if(!hasTTS){toast('Keine Sprachausgabe');return;}
+  if(LS.playing){speechCancel();LS.playing=false;lisRenderPlay();return;}
+  if(LS.plays>=2)return;
+  const L=LIS[LS.i];LS.playing=true;LS.token=(LS.token||0)+1;const tok=LS.token;
+  try{speechSynthesis.cancel();}catch(e){}
+  lisRenderPlay();
+  const spk={};let slot=0;L.lines.forEach(l=>{if(!(l[0] in spk))spk[l[0]]=slot++;});
+  let idx=0;
+  const step=()=>{
+    if(!LS||LS.token!==tok||!LS.playing)return;
+    if(idx>=L.lines.length){LS.playing=false;LS.plays++;lisRenderPlay();if(LS.plays<2)toast('1. Durchgang fertig 👍');else toast('Beide Durchgänge fertig ✅');return;}
+    const l=L.lines[idx++];
+    /* in kleine Stücke teilen (Chrome-Bug bei langen Texten) */
+    const chunks=l[1].match(/[^.!?]+[.!?]*\s*/g)||[l[1]];let ci=0;
+    const sayNext=()=>{
+      if(!LS||LS.token!==tok||!LS.playing)return;
+      if(ci>=chunks.length){setTimeout(step,l[0]?350:120);return;}
+      const u=new SpeechSynthesisUtterance(chunks[ci++].trim());u.lang='en-GB';u.rate=LS.speed;
+      const sl=spk[l[0]];const v=voiceFor(sl);if(v){u.voice=v;u.lang=v.lang;}
+      if(sl>0&&(!v||voices.length<2)){u.pitch=1.35;}
+      u.onend=sayNext;u.onerror=()=>{if(LS&&LS.token===tok&&LS.playing){sayNext();}};
+      try{speechSynthesis.speak(u);}catch(e){LS.playing=false;lisRenderPlay();}
+    };
+    sayNext();
+  };
+  setTimeout(step,150);
+};
+ACT.lisTr=()=>{const L=LIS[LS.i];$('#app').insertAdjacentHTML('beforeend','<div class="card">'+transcript(L)+'</div>');};
+function transcript(L){return L.lines.map(l=>'<p>'+(l[0]?'<b>'+esc(l[0])+':</b> ':'')+esc(l[1])+'</p>').join('');}
+ACT.lisQ=()=>{
+  speechCancel();const L=LIS[LS.i],notes=LS.notes,li=LS.i;
+  const items=L.qs.map(q=>q);
+  run({items,title:L.kind,repeat:false,back:()=>modScreen('listen'),again:()=>ACT.lis(String(li)),
+   notesBox:notes,
+   finish:r=>{
+     const ok=r.first;S.done['lt'+li]=1;save();if(ok>=4)confetti(100);
+     app.innerHTML='<div class="big">'+L.icon+'</div><div class="sc">'+ok+' / '+r.total+'</div><p style="text-align:center" class="mut">+'+r.xp+' XP</p>'+bar(ok/r.total*100)+
+     (r.wrong.length?'<div class="card"><h3>Fehler</h3>'+r.wrong.map(q=>'<p><b>'+esc(reviewLine(q))+'</b><br><span class="mut small">'+esc(q.e)+'</span></p>').join('')+'</div>':'<div class="card">Alles richtig! 🔥</div>')+
+     '<div class="card"><h3>📜 Transcript (zum Nachlesen)</h3>'+transcript(L)+'</div>'+B('lis',String(li),'🔁 Nochmal hören','')+B('mod','listen','Weiter','','pri');
+     window.scrollTo(0,0);}});
+};
+
+/* ---------- Spickzettel ---------- */
+ACT.cheat=(arg)=>{
+  leave();
+  app.innerHTML='<h1>📄 Spickzettel</h1><p class="mut small">Für den Morgen vor der Prüfung. Erst im Kopf abrufen, dann prüfen!</p><div class="cheat">'+
+  '<div class="card" id="c-modals"><h3>🧩 Modals</h3><ul>'+
+  '<li><code>can</code> → <code>could</code> → <code>be able to</code>. Zukunft: <code>will be able to</code>. Einmaliger Erfolg früher: <code>was/were able to</code>.</li>'+
+  '<li><code>must</code> (ich will) / <code>have to</code> (Regel). Vergangenheit: <code>had to</code>, Zukunft: <code>will have to</code>. Frage/Verneinung mit <code>do/does/did</code>.</li>'+
+  '<li><b>mustn’t</b> = verboten ≠ <b>don’t have to / needn’t</b> = nicht nötig.</li>'+
+  '<li><code>should / ought to</code> = Rat (ought <b>immer</b> mit to).</li>'+
+  '<li>Möglichkeit: <code>may / might / could</code> (unsicher) · <code>must</code> (sicher) · <code>can’t</code> (unmöglich).</li>'+
+  '<li>Modal Perfect + 3. Form: <code>should have</code> (hätte sollen) · <code>must have</code> (muss … haben) · <code>can’t have</code> (kann nicht … haben) · <code>might/could have</code> (könnte … haben) · <code>needn’t have</code> (hätte nicht müssen).</li>'+
+  '<li>Modalverb: kein <b>-s</b>, kein <b>to</b>, kein <b>do</b>.</li></ul></div>'+
+  '<div class="card" id="c-adjadv"><h3>🔀 Adjective vs. Adverb</h3><ul>'+
+  '<li>Nomen → <b>Adjective</b> (a quiet girl). Verb / Adjective → <b>Adverb</b> (speaks quietly, really nice).</li>'+
+  '<li>Zustandsverben → Adjective: <code>be, look, seem, feel, smell, taste, sound, become, get</code>. <b>Aber</b> Tätigkeit → Adverb: <i>She looked angrily at him.</i></li>'+
+  '<li>Endungen: <code>-y → -ily</code> (happily) · <code>-le → -ly</code> (gently) · <code>-ic → -ically</code> (basically) · <code>-ll → -lly</code> (fully) · Ausnahme <code>public → publicly</code>.</li>'+
+  '<li>Unregelmäßig: <code>good → well</code>; gleiche Form: <code>fast, hard, late, early</code>.</li>'+
+  '<li>Fallen: <code>hardly</code> = kaum · <code>lately</code> = in letzter Zeit · <code>highly</code> = sehr · <code>nearly</code> = beinahe.</li>'+
+  '<li>-ly-Adjektive: <code>friendly, lonely, silly, lovely</code> → <i>in a friendly way</i>.</li></ul></div>'+
+  '<div class="card" id="c-summary"><h3>✍️ Summary</h3><ul>'+
+  '<li><b>Umbrella sentence:</b> Texttyp + Titel + by Autor + published in Quelle am Datum + <i>is about / deals with</i> Thema.<br><i>The newspaper article “…” by …, published in … on …, deals with …</i></li>'+
+  '<li>Präsens · eigene Worte · Satzverbinder (however, therefore, because, as a result, finally) · <b>100–150 Wörter</b>.</li>'+
+  '<li><b>Langformen:</b> do not, it is, cannot.</li>'+
+  '<li>❌ Zitate · ❌ wörtliche Rede · ❌ Meinung · ❌ Details / Beispiele · ❌ Kurzformen.</li></ul></div>'+
+  '<div class="card" id="c-listen"><h3>🎧 Listening</h3><ul>'+
+  '<li>1. Aufgaben lesen · 2. vorhersagen · 3. Schlüsselwörter einkreisen · 4. nur Stichwörter notieren · 5. <b>nie Lücken lassen</b>.</li>'+
+  '<li>1. Hören: Überblick · 2. Hören: Details prüfen.</li>'+
+  '<li>Vorsicht bei Korrekturen („not 8, but a quarter to 8“): die letzte Angabe zählt. Zahlen und Uhrzeiten genau prüfen.</li></ul></div>'+
+  '<div class="card" id="c-exam" style="grid-column:1/-1"><h3>🌅 Morgen früh</h3><ul><li>Fehlerzettel 1× durchgehen · Spickzettel 2 Minuten lesen · Wasser trinken · Ruhig bleiben, Aufgaben erst lesen.</li></ul></div></div>'+B('home','','Zurück zum Start');
+  if(arg&&$('#c-'+arg)){try{$('#c-'+arg).scrollIntoView();}catch(e){}}
+};
+ACT.snd=()=>{S.sound=!S.sound;save();home();};
+ACT.home=()=>{if(!$('#ov').classList.contains('on'))home();};
+ACT.mod=(m)=>modScreen(m);
+ACT.pToggle=()=>{if(P.run)pPause();else pStart();pRender();};
+ACT.pReset=()=>{P.phase='focus';P.len=1200;P.left=1200;P.run=false;pRender();};
+ACT.skipBreak=()=>closeBreak(true);
+ACT.endBreak=()=>closeBreak(true);
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el.dataset.arg,el);}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target&&(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'))return;
+  if(RF){if(e.key==='a'||e.key==='A'||e.key==='ArrowLeft')ACT.rfA('adj');if(e.key==='d'||e.key==='D'||e.key==='ArrowRight')ACT.rfA('adv');return;}
+  if(!R)return;
+  if(R.answered){if(e.key==='Enter'||e.key===' '){e.preventDefault();ACT.next();}return;}
+  const q=R.cur&&R.cur.q;if(!q)return;
+  if(q.t==='mc'&&/^[1-9]$/.test(e.key)){const b=document.querySelectorAll('.opt')[+e.key-1];if(b)b.click();}
+  if(q.t==='dd'){if(e.key==='ArrowRight')ACT.ddA('1');if(e.key==='ArrowLeft')ACT.ddA('0');}
+});
+window.addEventListener('beforeunload',()=>{try{speechSynthesis.cancel();}catch(e){}});
+window.__EB={cur:()=>R&&R.cur&&{q:R.cur.q,opts:R.opts,fails:R.cur.fails},queue:()=>R?R.queue.map(i=>i.q.id):null,MODALS,ADJADV,DD,SUMQ,LSTRAT,SORT,RAPID,TEXTS,UMB,EH,LIS,analyse,S:()=>S};
+updHeader();pRender();home();
+})();
+</script>
+</body>
+</html>
